@@ -579,7 +579,7 @@ def signs():
     sv('s-hojo-end', plate() + R(162, 66, 10, 68, 3, fill=RED) + R(30, 94, 100, 12, 0, fill=RED) + PG([(120, 78), (160, 100), (120, 122)], fill=RED))
     sv('s-oikoshi-migi', red_ring() + G(R(-11, -22, 22, 44, 8, fill=DARK) + R(-8, -8, 16, 10, 3, fill='#9ca3af'), 'translate(74,122) scale(1.3)') + G(R(-11, -22, 22, 44, 8, fill=RED) + R(-8, -8, 16, 10, 3, fill='#fecaca'), 'translate(128,84) scale(1.3)') + L(54, 54, 146, 146, RED, 14, cap='butt') + ring_top())
     sv('s-chuteisha-kinshi-820', C(100, 100, 94, fill=RED) + C(100, 100, 74, fill=BLUE) + L(52, 52, 148, 148, RED, 18, cap='butt') + L(148, 52, 52, 148, RED, 18, cap='butt') + ring_top() + T(100, 54, '8-20', WHITE, 17))
-    sv('s-anzen-chitai', R(8, 8, 184, 184, 18, fill=DARK) + R(16, 16, 168, 168, 12, fill=BLUE) + poly([(116, 50), (70, 100), (116, 150)], WHITE, 22).replace('stroke-linecap="round"', 'stroke-linecap="butt"') + '')
+    sv('s-anzen-chitai', R(8, 8, 184, 184, 18, fill=DARK) + R(16, 16, 168, 168, 12, fill=BLUE) + poly([(116, 50), (70, 100), (116, 150)], YEL, 22).replace('stroke-linecap="round"', 'stroke-linecap="butt"') + '')
     sv('s-takasa', red_ring() + PG([(100, 36), (72, 54), (128, 54)], fill=DARK) + PG([(100, 164), (72, 146), (128, 146)], fill=DARK) + T(100, 112, '3.3', DARK, 46) + T(150, 112, 'm', DARK, 18))
     sv('s-nirin-igai', red_ring() + car_icon(50, 78, .95) + L(54, 54, 146, 146, RED, 14, cap='butt') + ring_top())
     kids = walker(76, 112, 1.6, DARK) + walker(124, 120, 1.3, DARK) + L(82, 100, 118, 106, DARK, 4)
@@ -602,7 +602,7 @@ def stripes(x, y, w, h, col, gap=26, sw=11, clip='c'):
 def markings():
     # tachiiri
     cp = '<defs><clipPath id="t1"><rect x="62" y="22" width="76" height="156" rx="38"/></clipPath></defs>'
-    sv('m-tachiiri', road_bg() + cp + R(62, 22, 76, 156, 38, fill='#9ca3af') + G(stripes(40, 22, 120, 156, WHITE, 36, 16), clip_path='url(#t1)') + R(62, 22, 76, 156, 38, fill='none', stroke=YEL, stroke_width=7))
+    sv('m-tachiiri', road_bg() + cp + R(62, 22, 76, 156, 38, fill='#9ca3af') + G(stripes(40, 22, 120, 156, YEL, 36, 16), clip_path='url(#t1)') + R(62, 22, 76, 156, 38, fill='none', stroke=YEL, stroke_width=7))
     # teishi kinshi
     sv('m-teishi-kinshi', road_bg() + R(36, 30, 128, 140, 0, fill='none', stroke=WHITE, stroke_width=9) + L(36, 30, 164, 170, WHITE, 9, cap='butt') + L(164, 30, 36, 170, WHITE, 9, cap='butt'))
     def curb(dash):
