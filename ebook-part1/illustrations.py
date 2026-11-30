@@ -539,3 +539,87 @@ def c08_left():
     save('c08-leftturn', '0 0 360 360', b)
 
 c08('c08-arms-h', 'h', GRN); c08('c08-arms-v', 'v', YEL); c08('c08-light-swing', 'swing', GRN); c08('c08-light-up', 'up', YEL); c08_left()
+
+# ================================================================= CHAPTER 9/10  signs & markings
+def sv(id_, body): save(id_, '0 0 200 200', body)
+def red_ring(inner=WHITE):
+    return C(100, 100, 94, fill=RED) + C(100, 100, 74, fill=inner)
+def ring_top(): return C(100, 100, 84, fill='none', stroke=RED, stroke_width=20)
+
+def diamond(fill=YEL):
+    return PG([(100, 6), (194, 100), (100, 194), (6, 100)], fill=fill, stroke=DARK, stroke_width=7) + PG([(100, 6), (194, 100), (100, 194), (6, 100)], fill='none', stroke=DARK, stroke_width=7, transform='translate(0,0)')
+def bsquare(): return R(8, 8, 184, 184, 18, fill=BLUE, stroke=WHITE, stroke_width=0) + R(14, 14, 172, 172, 14, fill='none', stroke=WHITE, stroke_width=3)
+
+def walker(x, y, s=1.0, col=DARK, mirror=False):
+    g = C(0, -30, 7, fill=col) + L(0, -22, 2, 6, col, 10) + L(0, -18, 12, -4, col, 5) + L(0, -18, -10, -2, col, 5) + L(2, 6, 12, 28, col, 6) + L(2, 6, -8, 28, col, 6)
+    return G(g, f'translate({x},{y}) scale({-s if mirror else s},{s})')
+
+def car_icon(x, y, s, col=DARK, w=100):
+    g = R(0, 14, 100, 28, 10, fill=col) + P('M18,16 Q26,-6 46,-6 L66,-6 Q82,-4 88,16 Z', fill=col) + P('M26,14 Q31,0 46,0 L52,0 L52,14Z', fill=WHITE) + P('M58,0 L66,0 Q76,2 80,14 L58,14Z', fill=WHITE) + C(24, 42, 9, fill=col, stroke=WHITE, stroke_width=3) + C(76, 42, 9, fill=col, stroke=WHITE, stroke_width=3)
+    return G(g, f'translate({x},{y}) scale({s})')
+
+def signs():
+    sv('s-shariyo-tomare', red_ring() + L(50, 50, 150, 150, RED, 22, cap='butt') + ring_top())
+    sv('s-tsuko-tomare', red_ring() + L(52, 62, 148, 158, RED, 16, cap='butt') + L(148, 62, 52, 158, RED, 16, cap='butt') + ring_top() + T(100, 62, '通行止', RED, 22) .replace('fill="#dc2626"', 'fill="#dc2626"'))
+    sv('s-hokousha-senyo', C(100, 100, 94, fill=BLUE) + C(100, 100, 86, fill='none', stroke=WHITE, stroke_width=3) + walker(76, 120, 2.0, WHITE) + walker(128, 138, 1.5, WHITE) + L(88, 108, 118, 118, WHITE, 5))
+    sv('s-yusen-doro', bsquare() + R(88, 52, 24, 120, 3, fill=WHITE) + PG([(100, 22), (140, 66), (60, 66)], fill=WHITE) + R(34, 106, 132, 8, 2, fill=WHITE))
+    tri = PG([(100, 30), (172, 160), (28, 160)], fill=WHITE, stroke=WHITE, stroke_width=10)
+    sv('s-odan-hodo', bsquare() + tri + ''.join(R(46 + i * 18, 140, 9, 14, 0, fill=DARK) for i in range(6)) + walker(100, 112, 1.5, DARK))
+    loco = R(40, 96, 78, 34, 8, fill=DARK) + R(112, 76, 38, 54, 4, fill=DARK) + R(118, 82, 26, 20, 2, fill=YEL) + R(52, 80, 14, 20, 2, fill=DARK) + R(48, 74, 22, 8, 2, fill=DARK) + L(40, 140, 160, 140, DARK, 5) + C(60, 134, 12, fill=DARK) + C(88, 134, 12, fill=DARK) + C(134, 134, 12, fill=DARK) + C(60, 134, 4, fill=YEL) + C(88, 134, 4, fill=YEL) + C(134, 134, 4, fill=YEL) + C(34, 62, 9, fill=DARK) + C(24, 46, 7, fill=DARK) + PG([(36, 140), (22, 150), (36, 150)], fill=DARK)
+    sv('s-fumikiri', diamond() + loco)
+    worker = C(0, 0, 11, fill=DARK) + P('M-14,2 A14 14 0 0 1 14,2 Z', fill=DARK) + L(2, 10, -8, 40, DARK, 14) + L(-8, 40, -22, 66, DARK, 8) + L(-8, 40, 8, 64, DARK, 8) + L(4, 18, 34, 36, DARK, 7) + L(34, 36, 56, 60, DARK, 5) + P('M50,58 L74,50 L68,70 Z', fill=DARK)
+    sv('s-koji', diamond() + G(worker, 'translate(78,56) scale(.9)') + P('M40,150 Q70,122 100,150 Z', fill=DARK) + R(46, 150, 108, 6, 2, fill=DARK))
+    sign = R(6, 44, 188, 112, 10, fill=BLUE) + R(11, 49, 178, 102, 7, fill='none', stroke=WHITE, stroke_width=3)
+    sign += G(PG([(-9, -3), (1, -3), (1, -8), (10, 0), (1, 8), (1, 3), (-9, 3)], fill=WHITE), 'translate(28,78) rotate(180) scale(1.2)') + T(60, 86, '東京', WHITE, 24, anchor='start') + T(186, 86, '4km', WHITE, 18, anchor='end')
+    sign += G(PG([(-9, -3), (1, -3), (1, -8), (10, 0), (1, 8), (1, 3), (-9, 3)], fill=WHITE), 'translate(28,126) rotate(-90) scale(1.2)') + T(60, 134, '横浜', WHITE, 24, anchor='start') + T(186, 134, '12km', WHITE, 18, anchor='end')
+    sv('s-hoko-kyori', sign)
+    sv('s-taihijo', bsquare() + T(100, 66, '待避所', WHITE, 36) + R(30, 92, 20, 70, 0, fill=WHITE) + R(150, 92, 20, 70, 0, fill=WHITE) + R(30, 150, 140, 12, 0, fill=WHITE) + R(50, 96, 0, 0, 0) + R(30, 92, 56, 12, 0, fill=WHITE) + R(114, 92, 56, 12, 0, fill=WHITE) + G(R(0, 0, 50, 22, 8, fill=BLUE) + R(2, 2, 46, 18, 7, fill=WHITE) + R(14, -2, 24, 12, 4, fill=WHITE), 'translate(75,118)') + R(88, 96, 0, 0, 0))
+    plate = lambda: R(8, 52, 184, 96, 10, fill=WHITE, stroke=DARK, stroke_width=4)
+    sv('s-hojo-start', plate() + R(28, 66, 10, 68, 3, fill=RED) + R(38, 94, 100, 12, 0, fill=RED) + PG([(130, 78), (170, 100), (130, 122)], fill=RED))
+    sv('s-hojo-end', plate() + R(162, 66, 10, 68, 3, fill=RED) + R(30, 94, 100, 12, 0, fill=RED) + PG([(120, 78), (160, 100), (120, 122)], fill=RED))
+    sv('s-oikoshi-migi', red_ring() + G(R(-11, -22, 22, 44, 8, fill=DARK) + R(-8, -8, 16, 10, 3, fill='#9ca3af'), 'translate(74,122) scale(1.3)') + G(R(-11, -22, 22, 44, 8, fill=RED) + R(-8, -8, 16, 10, 3, fill='#fecaca'), 'translate(128,84) scale(1.3)') + L(54, 54, 146, 146, RED, 14, cap='butt') + ring_top())
+    sv('s-chuteisha-kinshi-820', C(100, 100, 94, fill=RED) + C(100, 100, 74, fill=BLUE) + L(52, 52, 148, 148, RED, 18, cap='butt') + L(148, 52, 52, 148, RED, 18, cap='butt') + ring_top() + T(100, 54, '8-20', WHITE, 17))
+    sv('s-anzen-chitai', R(8, 8, 184, 184, 18, fill=DARK) + R(16, 16, 168, 168, 12, fill=BLUE) + poly([(116, 50), (70, 100), (116, 150)], WHITE, 22).replace('stroke-linecap="round"', 'stroke-linecap="butt"') + '')
+    sv('s-takasa', red_ring() + PG([(100, 36), (72, 54), (128, 54)], fill=DARK) + PG([(100, 164), (72, 146), (128, 146)], fill=DARK) + T(100, 112, '3.3', DARK, 46) + T(150, 112, 'm', DARK, 18))
+    sv('s-nirin-igai', red_ring() + car_icon(50, 78, .95) + L(54, 54, 146, 146, RED, 14, cap='butt') + ring_top())
+    kids = walker(76, 112, 1.6, DARK) + walker(124, 120, 1.3, DARK) + L(82, 100, 118, 106, DARK, 4)
+    sv('s-gakko', diamond() + kids)
+    ar = lambda col, bg, rot=180: G(PG([(-60, -14), (10, -14), (10, -34), (60, 0), (10, 34), (10, 14), (-60, 14)], fill=col), f'translate(100,100) rotate({rot})')
+    sv('s-ippo', R(10, 40, 180, 120, 14, fill=DARK) + R(16, 46, 168, 108, 10, fill=BLUE) + R(26, 56, 148, 88, 6, fill='none', stroke=WHITE, stroke_width=3, opacity=0) + ar(WHITE, BLUE))
+    sv('s-sasetsu-ka', R(10, 40, 180, 120, 14, fill=WHITE, stroke=DARK, stroke_width=5) + ar(BLUE, WHITE))
+    sv('s-nidankai', C(100, 100, 94, fill=BLUE) + C(100, 100, 86, fill='none', stroke=WHITE, stroke_width=3) + T(100, 70, '原付', WHITE, 30) + poly([(62, 168), (62, 124), (130, 124)], WHITE, 12) + arrowhead(158, 124, 0, 24, WHITE) + L(62, 168, 62, 168, WHITE, 0))
+    sv('s-kokomawari', red_ring() + T(100, 66, '原付', DARK, 28) + P('M64,160 L64,116 Q64,92 90,92 L128,92', fill='none', stroke=DARK, stroke_width=13) + arrowhead(150, 92, 0, 24, DARK) + L(52, 52, 148, 148, RED, 14, cap='butt') + ring_top())
+signs()
+
+def road_bg(): return R(0, 0, 200, 200, 14, fill='#9ca3af')
+def stripes(x, y, w, h, col, gap=26, sw=11, clip='c'):
+    s = ''
+    for i in range(-int(h / gap) - 1, int(w / gap) + 3):
+        x0 = x + i * gap
+        s += PG([(x0, y + h), (x0 + sw, y + h), (x0 + sw + h * .7, y), (x0 + h * .7, y)], fill=col)
+    return s
+
+def markings():
+    # tachiiri
+    cp = '<defs><clipPath id="t1"><rect x="62" y="22" width="76" height="156" rx="38"/></clipPath></defs>'
+    sv('m-tachiiri', road_bg() + cp + R(62, 22, 76, 156, 38, fill='#9ca3af') + G(stripes(40, 22, 120, 156, WHITE, 36, 16), clip_path='url(#t1)') + R(62, 22, 76, 156, 38, fill='none', stroke=YEL, stroke_width=7))
+    # teishi kinshi
+    sv('m-teishi-kinshi', road_bg() + R(36, 30, 128, 140, 0, fill='none', stroke=WHITE, stroke_width=9) + L(36, 30, 164, 170, WHITE, 9, cap='butt') + L(164, 30, 36, 170, WHITE, 9, cap='butt'))
+    def curb(dash):
+        s = R(0, 0, 200, 200, 14, fill='#9ca3af') + PG([(0, 0), (200, 0), (200, 60), (0, 118)], fill=SIDE)
+        for i in range(1, 9): s += L(i * 24, 118 - i * 24 * .29 + 0, i * 24 + 6, 0, '#b6bcc6', 1.5) if False else ''
+        s += PG([(0, 118), (200, 60), (200, 82), (0, 148)], fill='#e5e7eb')
+        s += PG([(0, 148), (200, 82), (200, 200), (0, 200)], fill=ROAD)
+        s += L(0, 134, 200, 72, YEL, 8, cap='butt', **({'stroke_dasharray': '34 20'} if dash else {}))
+        return s
+    sv('m-chuteisha-curb', curb(False)); sv('m-chusha-curb', curb(True))
+    cp = '<defs><clipPath id="t2"><rect x="56" y="40" width="88" height="120"/></clipPath></defs>'
+    sv('m-anzen-chitai', road_bg() + cp + R(56, 40, 88, 120, 0, fill='#9ca3af') + G(stripes(20, 40, 160, 120, WHITE, 28, 12), clip_path='url(#t2)') + R(56, 40, 88, 120, 0, fill='none', stroke=YEL, stroke_width=7))
+    sv('m-zenpo-yusen', road_bg() + L(100, 0, 100, 200, WHITE, 4, stroke_dasharray='20 14') + PG([(40, 28), (84, 28), (62, 112)], fill=WHITE) + PG([(116, 88), (160, 88), (138, 172)], fill=WHITE))
+    sv('m-tenkai-kinshi', road_bg() + P('M64,176 L64,84 Q64,40 100,40 Q136,40 136,84 L136,150', fill='none', stroke=YEL, stroke_width=11, stroke_linecap='butt') + PG([(116, 146), (156, 146), (136, 182)], fill=YEL))
+    cp = '<defs><clipPath id="t3"><rect x="70" y="22" width="60" height="156" rx="30"/></clipPath></defs>'
+    sv('m-tenkai-owari', road_bg() + cp + R(70, 22, 60, 156, 30, fill='#9ca3af') + G(L(70, 120, 130, 60, WHITE, 9, cap='butt'), clip_path='url(#t3)') + R(70, 22, 60, 156, 30, fill='none', stroke=WHITE, stroke_width=7) + L(30, 40, 30, 180, YEL, 6, cap='butt') + L(170, 40, 170, 180, YEL, 6, cap='butt'))
+markings()
+
+if __name__ == '__main__':
+    print(len(IDS), 'figures written to', OUT)

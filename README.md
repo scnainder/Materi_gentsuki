@@ -8,9 +8,19 @@ Basis materi resmi Gentsuki untuk ujian SIM 原付 (原動機付自転車) di Je
 | [01-materi-inti.md](01-materi-inti.md) | Semua aturan per bab (A Dasar, B Cara melewati jalan, C Aturan penting, D Berkendara aman) dalam Bahasa Indonesia, plus istilah Jepang | Modul kelas, e-book, skrip video |
 | [02-cheatsheet-angka.md](02-cheatsheet-angka.md) | Semua angka yang wajib dihafal dalam tabel | Lead magnet gratis, poster, story IG |
 | [03-jebakan-soal.md](03-jebakan-soal.md) | Pola jebakan dan pasangan yang sering tertukar | Konten harian, sesi review sebelum ujian |
+| [ebook-part1/](ebook-part1/) | E-book Part 1 (bab 1–10, buku hlm. 12–31) dalam 3 bahasa: Jepang, Inggris, Indonesia + 51 ilustrasi SVG orisinal. Hasil: `ebook-part1/out/ebook-part1-{ja,en,id}.pdf` / `.html` | E-book jual, potongan konten IG/TikTok |
 | [04-bank-soal.md](04-bank-soal.md) | 384 soal ○/× (8 tryout) beserta jawaban dan alasan | Kuis, tryout berbayar, latihan grup |
 
 ## Catatan
 - Soal di 04 sudah diparafrasekan. Jangan menyebar scan atau terjemahan buku secara utuh, karena bukunya berhak cipta. Buat soal latihan sendiri dari aturan di 01–03.
 - Aturan bisa berubah (contoh: 特定小型原付 sejak 2023). Cek ulang ke 警察庁 atau 試験場 setempat sebelum merilis materi berbayar.
 - Persyaratan dokumen untuk WNA (住民票, 在留カード) dan bahasa ujian berbeda per prefektur. Tambahkan info prefektur target di file terpisah bila perlu.
+
+## E-book Part 1 — cara build ulang
+```
+cd ebook-part1
+python3 illustrations.py   # gambar SVG -> svg/
+python3 build.py           # HTML 3 bahasa -> out/
+node render_pdf.js         # PDF A5 -> out/ (butuh font fonts-noto-cjk)
+```
+Teks ada di `content.py` (setiap teks = T(ja, en, id)). Teks ditulis ulang dengan kata-kata sendiri, bukan salinan buku. Foto sumber: `sumber/buku-hlm-12-31/` (untuk internal, jangan disebar).

@@ -99,7 +99,7 @@ dict(
     T('ミニカー：50cc以下（定格出力0.60kW以下）の原動機をもつ普通自動車', 'Mini-car: an ordinary motor vehicle with an engine of 50 cc or less (rated output 0.60 kW or less)', 'ミニカー: 普通自動車 dengan mesin ≤50 cc (output ≤0,60 kW)'),
   ]),
   (T('その他の交通用語', 'Other traffic terms', 'Istilah lain'), [
-    T('歩行者：道路を歩く人のほか、車いすの人、エンジンを止めて二輪車を押して歩く人も含む（側車付きやけん引中は除く）。', 'Pedestrian: people walking, plus wheelchair users and people pushing a two-wheeler with the engine off (not with a sidecar or while towing).', 'Pejalan kaki: orang yang berjalan, pengguna kursi roda, dan orang yang mendorong motor roda dua dengan mesin mati (kecuali ada sespan atau sedang menarik sesuatu).'),
+    T('歩行者：道路を歩く人のほか、車いすやうば車（ベビーカー）で通行する人、エンジンを止めて二輪車を押して歩く人も含む（側車付きやけん引中は除く）。', 'Pedestrian: people walking, plus people using wheelchairs or baby strollers, and people pushing a two-wheeler with the engine off (not with a sidecar or while towing).', 'Pejalan kaki: orang yang berjalan, pengguna kursi roda atau kereta bayi, dan orang yang mendorong motor roda dua dengan mesin mati (kecuali ada sespan atau sedang menarik sesuatu).'),
     T('優先道路：「優先道路」の標識がある道路や、交差点の中まで中央線・車両通行帯が続いている道路。', 'Priority road: a road with a "priority road" sign, or whose center line/lanes continue through the intersection.', '優先道路: jalan dengan rambu "優先道路", atau jalan yang garis tengah/lajurnya tetap tergambar sampai di dalam persimpangan.'),
     T('こう配の急な坂：おおむね10％以上の坂。', 'Steep slope: a slope of roughly 10% or more.', 'こう配の急な坂 (tanjakan/turunan curam): kemiringan kira-kira 10% atau lebih.'),
   ]),
@@ -450,7 +450,7 @@ SIGNS10_MAIN = [('s-oikoshi-migi', T('図1 追越しのための右側部分は�
 SINGLE10 = [
  ('s-takasa', T('「高さ制限」。数字は車だけの高さではなく、積み荷を含めた地上からの高さ。3.3mを超える車は通行できない（3.3mちょうどはOK）。', '"Height limit". The number is the height from the ground including cargo, not just the vehicle. Vehicles over 3.3 m may not pass (exactly 3.3 m is OK).', '"高さ制限" (batas tinggi). Angka = tinggi dari tanah termasuk muatan, bukan tinggi kendaraan saja. Lebih dari 3,3 m tidak boleh lewat (pas 3,3 m boleh).')),
  ('s-nirin-igai', T('「二輪の自動車以外の自動車通行止め」。通行できないのは普通自動車だけではない。大型・中型・準中型・大型特殊・小型特殊自動車なども通行禁止。', '"No motor vehicles except motorcycles". Not just ordinary cars — large, medium, semi-medium, large special and small special vehicles are also banned.', '"二輪の自動車以外の自動車通行止め". Bukan hanya mobil 普通; 大型, 中型, 準中型, 大型特殊, 小型特殊 juga dilarang.')),
- ('s-gakko', T('「学校・幼稚園・保育所等あり」の警戒標識。絵柄が似ている「横断歩道」の指示標識（青い五角形）とまちがえやすい。', '"School/kindergarten/nursery ahead" warning sign. Easy to confuse with the "pedestrian crossing" instruction sign (blue) that has a similar picture.', 'Rambu peringatan "学校・幼稚園・保育所等あり". Mudah tertukar dengan rambu petunjuk "横断歩道" (biru) yang gambarnya mirip.')),
+ ('s-gakko', T('「学校・幼稚園・保育所等あり」の警戒標識。絵柄が似ている「横断歩道」の指示標識（青い五角形）とまちがえやすい。', '"School/kindergarten/nursery ahead" warning sign. Easy to confuse with the "pedestrian crossing" instruction sign (blue, with a pentagon shape) that has a similar picture.', 'Rambu peringatan "学校・幼稚園・保育所等あり". Mudah tertukar dengan rambu petunjuk "横断歩道" (biru, berbentuk segi lima) yang gambarnya mirip.')),
 ]
 PAIRS10 = [
  ('s-tsuko-tomare', 's-shariyo-tomare', T('左は「通行止め」（歩行者・車・路面電車すべて通行できない）、右は「車両通行止め」（車両だけ通行できない）。✕は⊘より強い意味。', 'Left: "Road closed" (no pedestrians, vehicles or streetcars). Right: "No vehicles" (vehicles only). The ✕ is stronger than the slash.', 'Kiri: "通行止め" (pejalan kaki, kendaraan, trem — semua dilarang). Kanan: "車両通行止め" (hanya kendaraan dilarang). ✕ lebih kuat dari garis miring.')),
