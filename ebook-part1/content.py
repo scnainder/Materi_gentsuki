@@ -45,7 +45,7 @@ dict(
   T('ルールを守り、譲り合いと思いやりの気持ちで、お互いが気持ちよく通行できるようにする。',
     'Follow the rules and ride with a spirit of yielding and consideration so everyone can travel comfortably.',
     'Patuhi aturan dan berkendara dengan sikap saling mengalah dan peduli, supaya semua orang bisa lewat dengan nyaman.'),
-  T('免許証に書かれた条件（眼鏡等など）は必ず守る。',
+  T('免許証に書かれた条件（眼鏡など）は必ず守る。',
     'Always follow the conditions written on your license (e.g. glasses required).',
     'Selalu patuhi syarat yang tertulis di SIM (misalnya wajib kacamata).'),
   T('走行中は携帯電話を使わない。',
@@ -134,9 +134,9 @@ dict(
  figs=[('license', None)],
  notes=[
   (T('免許の区分', 'License categories', 'Kategori SIM'), [
-    T('第一種運転免許：自動車や原付を運転するための免許', 'Class 1: to drive motor vehicles and mopeds', '第一種: untuk mengendarai mobil/motor dan 原付'),
-    T('第二種運転免許：タクシーやバスなどで旅客を運ぶための免許', 'Class 2: to carry passengers in taxis, buses, etc.', '第二種: untuk mengangkut penumpang dengan taksi, bus, dll.'),
-    T('仮運転免許：練習や試験のために大型・中型・準中型・普通自動車を運転するための免許', 'Provisional: to drive large, medium, semi-medium or ordinary vehicles for practice or tests', '仮免許: untuk latihan/ujian mengendarai mobil 大型, 中型, 準中型, 普通'),
+    T('第一種免許：自動車や原付を運転するための免許', 'Class 1: to drive motor vehicles and mopeds', '第一種: untuk mengendarai mobil/motor dan 原付'),
+    T('第二種免許：タクシーやバスなどで旅客を運ぶための免許', 'Class 2: to carry passengers in taxis, buses, etc.', '第二種: untuk mengangkut penumpang dengan taksi, bus, dll.'),
+    T('仮免許：練習や試験のために大型・中型・準中型・普通自動車を運転するための免許', 'Provisional: to drive large, medium, semi-medium or ordinary vehicles for practice or tests', '仮免許: untuk latihan/ujian mengendarai mobil 大型, 中型, 準中型, 普通'),
     T('けん引免許：大型・中型・準中型・普通・大型特殊自動車で、車両総重量750kgを超える車をけん引するときに必要', 'Towing: needed when a large/medium/semi-medium/ordinary/large special vehicle tows a vehicle over 750 kg gross weight', 'けん引: perlu jika 大型/中型/準中型/普通/大型特殊 menarik kendaraan dengan berat total >750 kg'),
   ]),
  ],
@@ -158,7 +158,7 @@ dict(
  points=[
   T('点検は、車の周りを回ったり、またがったり、エンジンをかけたりして行う。', 'Inspect by walking around the moped, sitting on it and starting the engine.', 'Periksa dengan mengelilingi kendaraan, menaikinya, dan menyalakan mesin.'),
   T('チェーンは中央を指で押して、ゆるみ（あそび）が適当か調べる。', 'Push the middle of the chain with a finger to check that the slack is right.', 'Tekan bagian tengah rantai dengan jari untuk cek kelonggarannya pas.'),
-  T('ハンドルは、重くないか、ガタがないか、ワイヤーが引っかかっていないかを見る。', 'Check the handlebar is not heavy, has no play, and cables do not catch.', 'Stang: tidak berat, tidak oblak, kabel tidak tersangkut.'),
+  T('ハンドルは、重くないか、ガタがないか、ワイヤーが引っかかっていないかを見る。', 'Check that the handlebar is not heavy, has no play, and the cables do not catch.', 'Stang: tidak berat, tidak goyang, kabel tidak tersangkut.'),
   T('バックミラーは、停止した状態で実際にまたがり、後方がよく見えるように合わせる。', 'Adjust mirrors while stopped and actually sitting on the moped so you can see behind well.', 'Atur spion saat berhenti sambil duduk di motor, sampai belakang terlihat jelas.'),
   T('マフラーは、しっかり取り付けられているか、壊れていないかを見る。', 'Check the muffler is firmly attached and not damaged.', 'Knalpot: terpasang kuat dan tidak rusak.'),
   T('エンジンオイルが足りないと、焼きつきを起こしてエンジンが壊れる。', 'Too little engine oil causes seizure and breaks the engine.', 'Oli mesin kurang → mesin macet (焼きつき) dan rusak.'),
@@ -177,8 +177,8 @@ dict(
     T('タイヤに亀裂や異物がないか、溝の深さや空気圧は適当か', 'Tires: no cracks or foreign objects; tread depth and air pressure OK?', 'Ban: tidak retak, tidak ada benda tertancap; kedalaman alur dan tekanan angin pas?'),
     T('方向指示器・前照灯・尾灯などは確実に点灯するか', 'Do turn signals, headlight and tail light work?', 'Lampu sein, lampu depan, lampu belakang menyala?'),
     T('チェーン駆動の場合、チェーンのあそびは適当か', 'Chain drive: is the chain slack correct?', 'Penggerak rantai: kelonggaran rantai pas?'),
-    T('車輪にガタやゆがみがないか', 'Wheels: no play or warping?', 'Roda: tidak oblak atau bengkok?'),
-    T('ハンドルは重くないか、ワイヤーは引っかかっていないか、ガタはないか', 'Handlebar: not heavy, cables not catching, no play?', 'Stang: tidak berat, kabel tidak tersangkut, tidak oblak?'),
+    T('車輪にガタやゆがみがないか', 'Wheels: no play or warping?', 'Roda: tidak goyang atau bengkok?'),
+    T('ハンドルは重くないか、ワイヤーは引っかかっていないか、ガタはないか', 'Handlebar: not heavy, cables not catching, no play?', 'Stang: tidak berat, kabel tidak tersangkut, tidak goyang?'),
     T('バックミラーはよく調整されているか', 'Mirrors properly adjusted?', 'Spion sudah diatur dengan baik?'),
     T('マフラーは確実に取り付けられ、壊れていないか', 'Muffler firmly attached and undamaged?', 'Knalpot terpasang kuat dan tidak rusak?'),
   ]),
@@ -439,7 +439,7 @@ SIGNS9 = [
  (T('補助標識', 'Supplementary signs', '補助標識 (rambu tambahan)'), T('本標識の下に付き、理由・時間・曜日・車の種類などを補足する', 'Attached under a main sign; add reason, hours, days, vehicle types, etc.', 'Dipasang di bawah rambu utama; menambah info alasan, jam, hari, jenis kendaraan, dll.'),
   [('s-hojo-start', T('始まり', 'Start of zone', 'Awal zona')), ('s-hojo-end', T('終わり', 'End of zone', 'Akhir zona'))]),
  (T('規制標示', 'Regulatory markings', '規制標示 (marka larangan)'), T('特定の通行方法を禁止・指定する', 'Prohibit or require certain ways of travel', 'Melarang atau mewajibkan cara lewat tertentu'),
-  [('m-tachiiri', T('立入り禁止部分', 'No-entry area', 'Area dilarang masuk')), ('m-chuteisha-curb', T('駐停車禁止', 'No stopping or parking', 'Dilarang berhenti & parkir'))]),
+  [('m-tachiiri', T('立入り禁止部分', 'No-entry area', 'Area dilarang masuk')), ('m-chuteisha-curb', T('駐停車禁止', 'No stopping or parking', 'Dilarang berhenti dan parkir'))]),
  (T('指示標示', 'Instruction markings', '指示標示 (marka petunjuk)'), T('通行できること・決められた場所を示す', 'Show what is allowed or designated places', 'Menunjukkan yang diperbolehkan atau tempat yang ditetapkan'),
   [('m-anzen-chitai', T('安全地帯', 'Safety zone', 'Zona aman')), ('m-zenpo-yusen', T('前方優先道路', 'Priority road ahead', 'Jalan prioritas di depan'))]),
 ]
@@ -454,7 +454,7 @@ SINGLE10 = [
 ]
 PAIRS10 = [
  ('s-tsuko-tomare', 's-shariyo-tomare', T('左は「通行止め」（歩行者・車・路面電車すべて通行できない）、右は「車両通行止め」（車両だけ通行できない）。✕は⊘より強い意味。', 'Left: "Road closed" (no pedestrians, vehicles or streetcars). Right: "No vehicles" (vehicles only). The ✕ is stronger than the slash.', 'Kiri: "通行止め" (pejalan kaki, kendaraan, trem — semua dilarang). Kanan: "車両通行止め" (hanya kendaraan dilarang). ✕ lebih kuat dari garis miring.')),
- ('s-ippo', 's-sasetsu-ka', T('左は「一方通行」（青地に白い矢印）、右は「左折可」の標示板（白地に青い矢印）。矢印は同じでも意味はまったく違う。', 'Left: "One way" (white arrow on blue). Right: "Left turn permitted" board (blue arrow on white). Same arrow, completely different meaning.', 'Kiri: "一方通行" (panah putih di dasar biru). Kanan: papan "左折可" (panah biru di dasar putih). Panahnya sama, artinya beda total.')),
+ ('s-ippo', 's-sasetsu-ka', T('左は「一方通行」（青地に白い矢印）、右は「左折可」の標示板（白地に青い矢印）。矢印は同じでも意味はまったく違う。', 'Left: "One way" (white arrow on blue). Right: "Left turn permitted" board (blue arrow on white). Same arrow, completely different meaning.', 'Kiri: "一方通行" (panah putih di dasar biru). Kanan: papan "左折可" (panah biru di dasar putih). Panahnya sama, tetapi artinya sangat berbeda.')),
  ('s-nidankai', 's-kokomawari', T('左は「原付の右折方法（二段階）」、右は「原付の右折方法（小回り）」。形は似ているが⊘は「禁止」なので、意味は逆になる。', 'Left: "Moped right turn: two-stage". Right: "Moped right turn: small turn". They look alike, but the slash means "prohibited", so the meanings are opposite.', 'Kiri: "原付の右折方法 (二段階)". Kanan: "原付の右折方法 (小回り)". Bentuknya mirip, tapi garis miring = "dilarang", jadi artinya berlawanan.')),
  ('m-chuteisha-curb', 'm-chusha-curb', T('左は「駐停車禁止」（黄色の実線）、右は「駐車禁止」（黄色の破線）。破線より実線のほうが強い意味。', 'Left: "No stopping or parking" (solid yellow). Right: "No parking" (dashed yellow). Solid is stronger than dashed.', 'Kiri: "駐停車禁止" (garis kuning utuh). Kanan: "駐車禁止" (garis kuning putus-putus). Garis utuh lebih kuat dari putus-putus.')),
  ('m-tachiiri', 'm-teishi-kinshi', T('左は「立入り禁止部分」（黄色）、右は「停止禁止部分」（白）。白より黄色のほうが強い意味。', 'Left: "No-entry area" (yellow). Right: "No-stopping area" (white). Yellow is stronger than white.', 'Kiri: "立入り禁止部分" (kuning). Kanan: "停止禁止部分" (putih). Kuning lebih kuat dari putih.')),
