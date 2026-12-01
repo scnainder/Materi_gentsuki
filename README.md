@@ -9,6 +9,7 @@ Basis materi resmi Gentsuki untuk ujian SIM 原付 (原動機付自転車) di Je
 | [02-cheatsheet-angka.md](02-cheatsheet-angka.md) | Semua angka yang wajib dihafal dalam tabel | Lead magnet gratis, poster, story IG |
 | [03-jebakan-soal.md](03-jebakan-soal.md) | Pola jebakan dan pasangan yang sering tertukar | Konten harian, sesi review sebelum ujian |
 | [ebook-part1/](ebook-part1/) | E-book Part 1 (bab 1–10, buku hlm. 12–31) dalam 3 bahasa: Jepang, Inggris, Indonesia + 51 ilustrasi SVG orisinal. Hasil: `ebook-part1/out/ebook-part1-{ja,en,id}.pdf` / `.html` | E-book jual, potongan konten IG/TikTok |
+| [ebook-part2/](ebook-part2/) | E-book Part 2 (bab 11–20, buku hlm. 32–51) 3 bahasa + 41 ilustrasi SVG baru. Hasil: `ebook-part2/out/` | E-book jual, konten |
 | [04-bank-soal.md](04-bank-soal.md) | 384 soal ○/× (8 tryout) beserta jawaban dan alasan | Kuis, tryout berbayar, latihan grup |
 
 ## Catatan
