@@ -292,9 +292,9 @@ dict(
  quiz=[
   (T('「停止禁止部分」の標示内は、停止はもちろん通行することもできない。', 'Inside a "no-stopping area" marking you cannot stop, and of course cannot pass either.', 'Di dalam marka "停止禁止部分" tidak boleh berhenti, apalagi melintas.'), False,
    T('停止はできないが、通行はできる。', 'You may not stop, but you may pass through.', 'Tidak boleh berhenti, tetapi boleh melintas.')),
-  (T('警察署長の許可を受けて歩行者用道路を通行するときは、歩行者がいてもいなくても必ず徐行しなければならない。', 'When using a pedestrian road with the police chief\'s permission, you must always slow to a crawl whether or not pedestrians are present.', 'Saat memakai jalan pejalan kaki dengan izin kepala kantor polisi, wajib selalu 徐行 ada atau tidak ada pejalan kaki.'), True,
+  (T('警察署長の許可を受けて歩行者用道路を通行するときは、歩行者がいてもいなくても必ず徐行しなければならない。', 'When using a pedestrian road with the police chief\'s permission, you must always slow to a crawl whether or not pedestrians are present.', 'Saat memakai jalan pejalan kaki dengan izin kepala kantor polisi, wajib 徐行 baik ada maupun tidak ada pejalan kaki.'), True,
    T('歩行者の有無にかかわらず徐行する。', 'Slow down regardless of pedestrians.', 'Tetap 徐行 ada atau tidaknya pejalan kaki.')),
-  (T('道路に面した場所に出入りするため歩道や路側帯を横切るときは、歩行者に注意して徐行しなければならない。', 'When crossing a sidewalk or roadside strip to enter a roadside property, you must watch for pedestrians and slow to a crawl.', 'Saat melintasi trotoar atau 路側帯 untuk masuk tempat di tepi jalan, wajib waspada pejalan kaki dan 徐行 saja.'), False,
+  (T('道路に面した場所に出入りするため歩道や路側帯を横切るときは、歩行者に注意して徐行しなければならない。', 'When crossing a sidewalk or roadside strip to enter a roadside property, you must watch for pedestrians and slow to a crawl.', 'Saat melintasi trotoar atau 路側帯 untuk masuk tempat di tepi jalan, wajib waspada terhadap pejalan kaki dan 徐行.'), False,
    T('その直前で一時停止しなければならない。', 'You must stop just before it.', 'Wajib 一時停止 tepat sebelumnya.')),
   (T('交通が渋滞しているときは、横断歩道や自転車横断帯の中に入って停止してもやむを得ない。', 'In congestion, stopping inside a pedestrian crossing or bicycle crossing is unavoidable and acceptable.', 'Saat macet, berhenti di dalam zebra cross atau jalur sepeda yang melintang bisa dimaklumi.'), False,
    T('渋滞していても、横断歩道などの中に入って停止してはいけない。', 'Even in congestion, never stop inside a pedestrian crossing etc.', 'Walau macet, jangan berhenti di dalam zebra cross dan sejenisnya.')),
@@ -345,7 +345,7 @@ dict(
   ]),
   (T('二段階右折のやり方', 'How to do a two-stage turn', 'Cara belok kanan 2 tahap'), [
     T('あらかじめできるだけ左端に寄り、徐行しながら青信号で交差点の向こう側まで直進する。', 'Keep to the left edge beforehand and, slowly, go straight across to the far side on green.', 'Merapat ke kiri dulu, lalu 徐行 lurus sampai seberang persimpangan saat hijau.'),
-    T('そこで止まって右に向きを変え、前方の信号が青になってから進む。', 'Stop there, turn to the right, and go when the signal ahead turns green.', 'Berhenti di sana, putar badan motor ke kanan, dan jalan setelah lampu di depan hijau.'),
+    T('そこで止まって右に向きを変え、前方の信号が青になってから進む。', 'Stop there, turn to the right, and go when the signal ahead turns green.', 'Berhenti di sana, putar arah motor ke kanan, dan jalan setelah lampu di depan hijau.'),
   ]),
  ],
  quiz=[
@@ -375,7 +375,7 @@ dict(
     'Jika kendaraan di depan memberi isyarat pindah jalur untuk belok, kendaraan di belakang pada prinsipnya tidak boleh menghalanginya.'),
   T('交差点を直進するときは、前の四輪車が急に左折するかもしれないので、巻き込まれないよう注意する。',
     'When going straight, a car ahead may suddenly turn left, so watch out to avoid being caught.',
-    'Saat lurus di persimpangan, mobil di depan bisa tiba-tiba belok kiri; waspada agar tidak terlindas/terseret.'),
+    'Saat lurus di persimpangan, mobil di depan bisa tiba-tiba belok kiri; waspada agar tidak terseret.'),
   T('右折するときは、対向する四輪車のかげから二輪車が飛び出してくることがあるので注意する。',
     'When turning right, a two-wheeler may shoot out from behind an oncoming car, so be careful.',
     'Saat belok kanan, motor bisa tiba-tiba muncul dari balik mobil yang berlawanan; hati-hati.'),
@@ -569,7 +569,7 @@ dict(
 SPEED_HEAD = (T('車の種類・場合', 'Vehicle / situation', 'Jenis kendaraan / kondisi'), T('最高速度', 'Max speed', 'Kecepatan maks.'))
 SPEED_ROWS = [
  (T('一般道路の法定最高速度', 'Legal maximum on ordinary roads', 'Batas hukum di jalan biasa'), [
-   (T('自動車（大型・中型・準中型・普通の乗用／貨物、660cc以下の普通自動車、ミニカー、大型特殊、大型・普通自動二輪）', 'Motor vehicles (large/medium/semi-medium/ordinary cars and trucks, 660 cc-or-less ordinary vehicles, mini-cars, large special, large and ordinary motorcycles)', '自動車 (mobil/truk 大型, 中型, 準中型, 普通; 普通 ≤660 cc; ミニカー; 大型特殊; motor 大型・普通二輪)'), '60'),
+   (T('自動車（大型・中型・準中型・普通の乗用／貨物、660cc以下の普通自動車、ミニカー、大型特殊、大型・普通二輪）', 'Motor vehicles (large/medium/semi-medium/ordinary cars and trucks, 660 cc-or-less ordinary vehicles, mini-cars, large special, large and ordinary motorcycles)', '自動車 (mobil/truk 大型, 中型, 準中型, 普通; 普通 ≤660 cc; ミニカー; 大型特殊; motor 大型・普通二輪)'), '60'),
    (T('原動機付自転車（原付）', 'Mopeds (原付)', '原動機付自転車 (原付)'), '30'),
  ]),
  (T('他の車をけん引するとき', 'When towing another vehicle', 'Saat menarik kendaraan lain'), [
