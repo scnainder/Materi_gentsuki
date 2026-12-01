@@ -1,6 +1,6 @@
 """Build ebook Part 2 in 3 bahasa: python3 build.py  ->  out/ebook-part2-{ja,en,id}.html (+ PDF via render_pdf.js)"""
 import os, html
-from content import UI, CHAPTERS, TREE, LIC_COLS, LIC_ROWS, LIC_NOTE, SIGNS9, SIGNS10_MAIN, SINGLE10, PAIRS10
+from content import UI, CHAPTERS, TREE, LIC_COLS, LIC_ROWS, LIC_NOTE, SIGNS9, SIGNS10_MAIN, SINGLE10, PAIRS10, SPEED_HEAD, SPEED_ROWS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
@@ -85,6 +85,12 @@ def special(kind, L):
         o += f'<h3>{e({"ja": "まぎらわしいペア", "en": "Confusing pairs", "id": "Pasangan yang membingungkan"}[L])}</h3>'
         o += ''.join(f'<div class="pair">{svg(a)}{svg(b)}<div>{e(t[L])}</div></div>' for a, b, t in PAIRS10)
         return o
+    if kind == 'speedtable':
+        o = f'<table class="speed"><tr><th>{e(SPEED_HEAD[0][L])}</th><th>{e(SPEED_HEAD[1][L])}</th></tr>'
+        for grp, rows in SPEED_ROWS:
+            o += f'<tr><th colspan="2" style="text-align:left">{e(grp[L])}</th></tr>'
+            o += ''.join(f'<tr><td style="text-align:left">{e(n[L])}</td><td class="y" style="white-space:nowrap">{e(v)} km/h</td></tr>' for n, v in rows)
+        return o + '</table>'
     return ''
 
 
@@ -92,7 +98,7 @@ def build(L):
     o = [f'<!doctype html><html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(UI["book"][L])}</title><style>{CSS}</style></head><body><div class="wrap">']
     o.append(f'<section class="cover"><h1>{e(UI["book"][L])}</h1><p>{e(UI["sub"][L])}</p></section>')
     o.append(f'<section class="toc"><h2>{e(UI["toc"][L])}</h2><ol>' + ''.join(f'<li>{e(c["title"][L])}</li>' for c in CHAPTERS) + '</ol></section>')
-    for n, c in enumerate(CHAPTERS, 1):
+    for n, c in enumerate(CHAPTERS, 11):
         o.append(f'<section class="ch"><span class="tag">{e(c["tag"][L])}</span><h2><span class="n">{n}</span>{e(c["title"][L])}</h2>')
         o.append(f'<h3>{e(UI["points"][L])}</h3><ol class="pts">' + ''.join(f'<li>{e(p[L])}</li>' for p in c['points']) + '</ol>')
         o.append(f'<h3>{e(UI["summary"][L])}</h3>')
