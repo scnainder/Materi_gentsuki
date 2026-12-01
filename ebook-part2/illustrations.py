@@ -213,10 +213,10 @@ def ch11():
     # 3 moped towing a rear cart
     ox = 610
     g = L(0, 214, 270, 214, SIDE, 4)
-    g += G(moped_rider('upright'), 'translate(100,92) scale(.52)')
+    g += G(moped_rider('upright'), 'translate(125,92) scale(.52)')
     # cart
     g += R(8, 150, 62, 34, 4, fill='#fbbf24', stroke='#b45309', stroke_width=2.5) + C(24, 192, 11, fill=DARK, stroke=WHITE, stroke_width=2) + C(54, 192, 11, fill=DARK, stroke=WHITE, stroke_width=2)
-    g += L(70, 172, 128, 178, '#92400e', 3.5)
+    g += L(70, 172, 150, 182, '#92400e', 3.5)
     b += G(g, f'translate({ox},20)') + G(speed_badge(235, 60, '25'), f'translate({ox},10)')
     save('c11-tow', '0 0 900 280', b)
 ch11()
@@ -279,11 +279,11 @@ def ch13():
     W, H = 290, 310
     def pan(i): return G(panel_bg(W, H, i), f'translate({10 + i * 0},0)')
     g1 = panel_bg(W, H, 1)
-    gp, sp = 'M20,135 Q145,85 270,135', 'M30,290 Q145,150 260,290'
+    gp, sp = 'M20,115 Q145,75 270,115', 'M30,290 Q145,150 260,290'
     for d in (gp, sp):
         g1 += P(d, fill='none', stroke=ROAD, stroke_width=40) + P(d, fill='none', stroke=WHITE, stroke_width=2.5, stroke_dasharray='10 8')
-    g1 += vmoped(145, 110, 90, 1.0) + arrow(145, 84, 145, 54, RED, 5, 12)
-    g1 += vmoped(145, 220, 90, 1.0) + arrow(145, 190, 145, 106 + 0, RED, 9, 18).replace('', '')
+    g1 += vmoped(145, 95, 90, 1.0) + arrow(145, 72, 145, 50, RED, 4, 10)
+    g1 += vmoped(145, 220, 90, 1.0) + arrow(145, 198, 145, 148, RED, 9, 18)
     g2 = panel_bg(W, H, 2) + R(246, 46, 24, 244, 4, fill='#78716c') + ''.join(L(246, yy, 270, yy, '#a8a29e', 2) for yy in range(60, 290, 20))
     g2 += vmoped(120, 120, 90, 1.0) + arrow(110, 86, 160, 86, GRN, 5, 12) + star(240, 120, 16)
     g2 += vmoped(120, 230, 90, 1.0) + arrow(60, 196, 160, 196, GRN, 5, 12) + star(240, 230, 32) + T(112, 184, '×2', DARK, 20) + T(210, 280, '×4', RED, 22)
@@ -335,6 +335,16 @@ def ch14():
         x, y, a = bez_off(pts, t, 25); g += flat_arrow(x, y, a, WHITE, 1.1)
     x, y, a = bez_off(pts, .78, 25); g += vmoped(x, y, a, 1.0)
     x2, y2, a2 = bez_off(pts, .9, 25); g += arrow(x, y - 8, x2 + 4, y2 - 24, GRN, 5, 11)
+    # steep gradient hints: contour lines on grass, slope chevrons on road, side-view slope inset
+    cont = ''
+    for k in range(1, 7):
+        cont += P(f'M0,{40*k+20} Q{W/2},{40*k-30} {W},{40*k+20}', fill='none', stroke='#a7c79a', stroke_width=2, opacity=.8)
+    g = g.replace(P(d, fill='none', stroke=ROAD, stroke_width=100), cont + P(d, fill='none', stroke=ROAD, stroke_width=100), 1)
+    for t in (.12, .36, .62, .88):
+        x, y, a = bez_off(pts, t, -22)
+        g += rot(poly([(-9, 5), (0, -4), (9, 5)], YEL, 3) + poly([(-9, 13), (0, 4), (9, 13)], YEL, 3), x, y, a)
+    ins = R(0, 0, 130, 82, 8, fill=WHITE, stroke=GRAYL, stroke_width=2) + PG([(10, 70), (120, 70), (120, 20)], fill='#9ca3af') + L(10, 70, 120, 20, DARK, 3) + G(moped_rider('upright'), 'translate(54,26) rotate(-24) scale(.2)') + P('M44,70 A34 34 0 0 1 36,58', fill='none', stroke=RED, stroke_width=3)
+    g += G(ins, 'translate(10,214)')
     g += callout(2, 24, 24) + okb(404, 36)
     p2 = clipped(g, W, H)
     # 3 roadworks
@@ -375,7 +385,6 @@ def ch14():
     b += L(30, 0, 30, 200, WHITE, 5, cap='butt') + L(170, 0, 170, 200, WHITE, 5, cap='butt')
     b += pa('M120,196 C120,150 150,130 150,86', (150, 74), -90, WHITE, 7) + pa('M92,196 C92,150 118,126 118,86', (118, 74), -90, WHITE, 7).replace('', '')
     b += T(100, 50, '右側通行', WHITE, 24)
-    b += pa('M72,178 C72,150 76,130 84,110', (86, 100), -70, WHITE, 0)
     save('m-uchu-tsuko', '0 0 200 200', b)
 ch14()
 
@@ -388,7 +397,6 @@ def ch15():
     g += R(0, 230, W, 150, 0, fill=ROAD) + L(0, 340, W, 340, WHITE, 3, cap='butt', stroke_dasharray='16 12')
     g += L(110, 244, 250, 244, WHITE, 6, cap='butt')
     g += vmoped(210, 285, 0, 1.4) + pa('M210,262 L210,200 L210,120', (210, 88), -90, GRN, 5, '10 7').replace('', '')
-    g += xb(0, 0).replace('', '')
     g += G(C(0, 0, 9, fill=SKIN, stroke=DARK, stroke_width=1.5) + el('ellipse', cx=0, cy=0, rx=16, ry=8, fill='#10b981') + C(0, 0, 8, fill=SKIN, stroke=DARK, stroke_width=1.5), 'translate(400,190)') + arrow(380, 190, 330, 190, GRAYL, 3, 9, dash='5 4').replace('', '')
     g += callout(1, 24, 24)
     save('c15-sidewalk', f'0 0 {W} {H}', clipped(g, W, H))
@@ -449,17 +457,15 @@ def ch16():
     g += pa(f'M{lx},330 L{lx},{cy+45} C{lx},{cy+25} {lx-10},{cy+25} {lx-36},{cy+25} L{20},{cy+25}'.replace(f'{lx-36}', f'{lx-30}'), (6, cy + 30), 180, GRN, 6, None)
     g = base + pa(f'M{lx},340 L{lx},{cy+60} Q{lx},{cy+30} {lx-30},{cy+30} L40,{cy+30}', (22, cy + 30), 180, GRN, 6)
     g += vmoped(lx, 380, 0, 1.4) + L(cx - rw / 2, 395, lx - 20, 395, YEL, 0) + callout(1, 24, 24)
-    g += L(cx - rw / 2 + 4, 330, cx - rw / 2 + 4, 420, YEL, 3, cap='butt', stroke_dasharray='4 4').replace('', '')
     save('c16-left', f'0 0 {W} {H}', clipped(g, W, H))
 
     # right
     g = base
     diamond_pts = [(cx, cy - 22), (cx + 22, cy), (cx, cy + 22), (cx - 22, cy)]
     g += PG(diamond_pts, fill='none', stroke=WHITE, stroke_width=3, stroke_dasharray='6 5')
-    g += pa(f'M{lx},400 C{lx},350 {cx-8},350 {cx-8},300', (cx - 8, 292), -90, GRN, 5, '10 7').replace('', '')
+    g += pa(f'M{lx},390 C{lx},350 {cx-8},350 {cx-8},300', (cx - 8, 292), -90, GRN, 5, '10 7')
     g += pa(f'M{cx-8},300 L{cx-8},{cy+16} C{cx-8},{cy-22} {cx-4},{cy-30} {cx+30},{cy-30} L{W-20},{cy-30}', (W - 6, cy - 30), 0, GRN, 6)
     g += vmoped(lx, 400, 0, 1.4)
-    g += pa(f'M{lx},392 C{lx},360 {cx-8},362 {cx-8},330', (cx - 8, 322), -90, YEL, 0)
     g += callout(1, 24, 24)
     save('c16-right', f'0 0 {W} {H}', clipped(g, W, H))
 
@@ -485,7 +491,17 @@ def ch16():
     b += pa('M100,150 L100,112 Q100,84 130,84 L150,84', (162, 84), 0, WHITE, 6)
     b += PG([(0, 0), (30, 0), (0, 30)], fill=SIDE).replace('', '') + PG([(200, 0), (170, 0), (200, 30)], fill=SIDE) + PG([(0, 200), (30, 200), (0, 170)], fill=SIDE) + PG([(200, 200), (170, 200), (200, 170)], fill=SIDE)
     save('m-uosetsu-hoho', '0 0 200 200', b)
-ch16()
+
+def c16_wrong():
+    W, H = 440, 440; cx = cy = 220; rw = 120
+    g = inter(W, H, cx, cy, rw)
+    a = cx - rw / 2
+    g += PG([(cx, cy - 22), (cx + 22, cy), (cx, cy + 22), (cx - 22, cy)], fill='none', stroke=WHITE, stroke_width=3, stroke_dasharray='6 5')
+    x0 = a + 12
+    g += pa(f'M{x0},380 L{x0},{cy-20} C{x0},{cy-95} {cx+40},{cy-95} {cx+60},{cy-30} L{W-20},{cy-30}'.replace(f'{cx+60},{cy-30} L', f'{cx+70},{cy-30} L'), (W - 6, cy - 30), 0, RED, 6)
+    g += vmoped(x0, 400, 0, 1.4) + callout(1, 24, 24) + xb(W - 36, 36, 16)
+    save('c16-wrong', f'0 0 {W} {H}', clipped(g, W, H))
+c16_wrong()
 
 # ================================================================== CH 17
 def ch17():
@@ -512,7 +528,6 @@ def ch17():
         return s
     g += road_arrow(120, 'l') + road_arrow(240, 's') + road_arrow(360, 'r')
     g += vmoped(120, 450, 0, 1.4) + vcar(240, 480, 0, CARB, 1.2) + vcar(360, 420, 0, CARG, 1.2) + vtruck(240, 380, 0, TRK, .8) .replace('', '')
-    g += callout(1, 24, 60) + callout(2, 24, 100)
     save('c17-lanes', f'0 0 {W} {H}', clipped(g, W, H))
 
     # s-shitei-hoko
@@ -530,9 +545,9 @@ def ch17():
     g += PG([(cx, cy - 22), (cx + 22, cy), (cx, cy + 22), (cx - 22, cy)], fill='none', stroke=WHITE, stroke_width=3, stroke_dasharray='6 5')
     lx, rx = cx - rw / 4, cx + rw / 4
     g += vmoped(cx - 10, cy + 12, 0, 1.4) + pa(f'M{cx-10},{cy-6} C{cx-10},{cy-30} {cx-8},{cy-32} {cx+26},{cy-30} L{W-24},{cy-30}', (W - 8, cy - 30), 0, GRY if False else '#94a3b8', 6, '10 7')
-    g += vcar(rx, cy - 90, 180, CARB, 1.2) + arrow(rx, cy - 55, rx, cy + 140, GRN, 5, 12)
-    g += vmoped(rx, cy - 180 + 20, 180, 1.4) + pa(f'M{rx},{cy-150} L{rx},{cy-120} Q{rx},{cy-100} {rx+30},{cy-100} L{W-30},{cy-100}'.replace(f'{cy-100} {rx+30},{cy-100}', f'{cy-90} {rx+30},{cy-90}'), (W - 8, cy - 90), 0, GRN, 0)
-    g += callout(1, cx - 44, cy + 12) + callout(2, rx + 32, cy - 100) + callout(3, rx + 32, cy - 180)
+    g += vcar(rx - 10, cy - 175, 180, CARB, 1.2) + arrow(rx - 10, cy - 140, rx - 10, cy + 140, GRN, 5, 12)
+    g += vmoped(rx + 12, cy - 105, 180, 1.4) + pa(f'M{rx+12},{cy-80} L{rx+12},{cy-62} Q{rx+12},{cy-30} {rx+42},{cy-30} L{W-24},{cy-30}', (W - 8, cy - 30), 0, GRN, 5)
+    g += callout(1, cx - 44, cy + 12) + callout(2, rx - 40, cy - 175) + callout(3, rx + 38, cy - 120)
     # oncoming left-turn moped path
     g += pa(f'M{rx},{cy-154} L{rx},{cy-96} Q{rx},{cy-30} {rx+40},{cy-30} L{W-30},{cy-30}', (W - 10, cy - 30), 0, GRN, 5) if False else ''
     save('c17-oncoming', f'0 0 {W} {H}', clipped(g, W, H))
@@ -557,7 +572,7 @@ def ch17():
     rr = 'M165,470 L165,330 C165,280 150,262 40,262'
     g += PG([(185, 470), (185, 330), (172, 285), (130, 252), (40, 246), (40, 262), (120, 268), (150, 290), (165, 330), (165, 470)], fill=RED, opacity=.25)
     g += P('M185,470 L185,330 C185,282 150,246 40,246', fill='none', stroke=DARK, stroke_width=3, stroke_dasharray='8 6') + P('M158,470 L158,330 C158,296 130,262 40,262', fill='none', stroke=RED, stroke_width=3, stroke_dasharray='8 6')
-    g += vtruck(212, 330, -22, TRK, 1.6)
+    g += vtruck(198, 328, -22, TRK, 1.6)
     g += vmoped(128, 332, 0, 1.4) + C(112, 300, 15, fill=YEL, stroke=RED, stroke_width=3) + T(112, 310, '!', RED, 22)
     g += callout(1, 24, 24)
     save('c17-uchirinsa', f'0 0 {W} {H}', clipped(g, W, H))
@@ -582,11 +597,11 @@ def ch18():
     # wide vs narrow
     g = R(0, 0, W, H, 14, fill=SIDE) + R(170, 0, 200, H, 0, fill=ROAD) + R(0, 195, 170, 70, 0, fill=ROAD) + R(370, 195, 90, 70, 0, fill=ROAD)
     g += L(270, 0, 270, 195, WHITE, 3, cap='butt', stroke_dasharray='14 10') + L(270, 265, 270, H, WHITE, 3, cap='butt', stroke_dasharray='14 10')
-    g += T(220, 100, '広', WHITE, 44).replace('', '') + T(75, 237, '狭', WHITE, 36)
+    g += T(40, 246, '狭', WHITE, 34)
     g += vcar(230, 90, 180, CARB, 1.2) + arrow(230, 130, 230, 400, GRN, 5, 12)
-    g += vmoped(110, 245, 90, 1.3) + pa('M135,245 L200,245', (214, 245), 0, '#94a3b8', 5, '8 6') + xb(180, 245, 14).replace('', '')
+    g += vmoped(115, 230, 90, 1.3) + pa('M140,230 L185,230', (200, 230), 0, '#94a3b8', 5, '8 6') + xb(176, 230, 12)
     g += callout(1, 24, 24) + R(0, 0, 0, 0).replace('', '')
-    g += T(300, 90, '広', WHITE, 44)
+    g += T(320, 340, '広', WHITE, 44)
     save('c18-wide', f'0 0 {W} {H}', clipped(g, W, H))
 
     # left first (two panels)
@@ -622,23 +637,20 @@ def ch18():
     g = R(0, 0, W, H, 14, fill=SIDE) + R(0, 110, W, 120, 0, fill=ROAD) + R(210, 230, 120, 170, 0, fill=ROAD)
     g += L(0, 170, 210, 170, WHITE, 3, cap='butt', stroke_dasharray='14 10') + L(330, 170, W, 170, WHITE, 3, cap='butt', stroke_dasharray='14 10')
     g += L(210, 230, 330, 230, WHITE, 3, cap='butt', stroke_dasharray='0 0').replace('', '')
-    g += L(210, 262, 270, 262, WHITE, 8, cap='butt') + T(240, 300, '止まれ', WHITE, 24).replace('', '')
-    g += vmoped(240, 300, 0, 1.4) + vcar(450, 140, 90, CARB, 1.2).replace('', '') + vcar(520, 205, 270, CARB, 1.2) + arrow(470, 205, 370, 205, GRN, 4, 11)
-    g += G(sign, 'translate(10,0) scale(.5)') .replace('', '')
-    g += G(L(100, 150, 100, 280, '#64748b', 5) + sign, 'translate(335,260) scale(.5)')
+    g += L(210, 262, 270, 262, WHITE, 8, cap='butt')
+    g += vmoped(240, 300, 0, 1.4) + vcar(120, 140, 90, CARB, 1.2) + arrow(150, 140, 230, 140, GRN, 4, 11) + vcar(520, 205, 270, CARB, 1.2) + arrow(470, 205, 370, 205, GRN, 4, 11)
+    g += G(L(100, 150, 100, 300, '#64748b', 5) + sign, 'translate(110,240) scale(.5)')
     g += okb(580, 30) + callout(1, 24, 24)
     save('c18-stop-sign', f'0 0 {W} {H}', clipped(g, W, H))
 
     # flash red
     W, H = 560, 380
     g = R(0, 0, W, H, 14, fill=PANEL)
-    g += G(sig_head('r', None, True), 'translate(10,10) scale(1.1)').replace('', '')
-    g += G(R(0, 0, W, H, 0, fill=SIDE).replace('', '') , '')
     sc = inter(300, 300, 150, 150, 110)
     g += G(clipped(sc, 300, 300, 10), 'translate(240,70)')
     g += vmoped(240 + 123, 70 + 235, 0, 1.4)
     g += vcar(240 + 56, 70 + 123, 90, CARB, 1.2).replace('', '') + vcar(240 + 255, 70 + 177, 270, CARG, 1.1)
-    g += G(sig_head('r', None, True), 'translate(8,60) scale(1.2)') + L(50, 140, 50, 360, '#64748b', 7).replace('', '')
+    g += G(sig_head('r', None, True), 'translate(8,60) scale(1.2)') + L(52, 100, 52, 360, '#64748b', 7)
     g += callout(1, 24, 24)
     save('c18-flash-red', f'0 0 {W} {H}', g)
 
@@ -684,11 +696,10 @@ def ch19():
     # emergency approaching from right (west bound) in south half
     g += vfire(380, c + 27, 270, 1.2) + arrow(330, c + 27, 240, c + 27, RED, 5, 12)
     g += vmoped(c - 27, c + 135, 0, 1.4) + okb(c + 20, c + 135, 14).replace('', '')
-    g += xb(c - 27, c + 70, 0).replace('', '') + callout(1, 24, 24)
+    g += callout(1, 24, 24)
     p1 = clipped(g, W, H)
     g = R(0, 0, W, H, 14, fill=SIDE) + R(100, 0, 240, H, 0, fill=ROAD) + R(0, 150, 100, 240, 0, fill=ROAD).replace('', '')
     g = inter(W, H, c, c, rw)
-    g += vamb(c - 27, c + 40, 0, 1.2).replace('', '')
     g += oneway_sign(c - 105, c - 120, 0, 1.0)
     g += vfire(c - 27, c + 180, 0, 1.2) + arrow(c - 27, c + 120, c - 27, c + 60, RED, 5, 12).replace('', '')
     g += vmoped(c + 27, c + 150, 0, 1.4)
@@ -701,7 +712,7 @@ def ch19():
     g = R(0, 0, W, H, 14, fill=GRASS) + R(70, 0, 300, H, 0, fill=ROAD) + L(220, 0, 220, H, WHITE, 3, cap='butt', stroke_dasharray='16 12') + R(0, 0, 70, H, 0, fill=SIDE)
     g += vmoped(130, 310, 0, 1.4) + vamb(170, 400, 0, 1.2).replace('', '') + vamb(190, 140, 0, 1.0).replace('', '')
     g = R(0, 0, W, H, 14, fill=GRASS) + R(70, 0, 300, H, 0, fill=ROAD) + L(220, 0, 220, H, WHITE, 3, cap='butt', stroke_dasharray='16 12') + R(0, 0, 70, H, 0, fill=SIDE)
-    g += vmoped(112, 250, 0, 1.4) + pa('M112,214 L112,214', (112, 214), -90, GRN, 0) + vamb(172, 400, 0, 1.2) + arrow(172, 350, 172, 130, RED, 5, 12, dash='8 6') + arrow(112, 215, 90, 215, GRN, 0, 1).replace('', '')
+    g += vmoped(112, 250, 0, 1.4) + vamb(172, 400, 0, 1.2) + arrow(172, 350, 172, 130, RED, 5, 12, dash='8 6') + arrow(112, 215, 90, 215, GRN, 0, 1).replace('', '')
     g += arrow(130, 262, 100, 262, GRN, 4, 11).replace('', '') + callout(1, 24, 24)
     q1 = clipped(g, W, H)
     g = R(0, 0, W, H, 14, fill=GRASS) + R(70, 0, 300, H, 0, fill=ROAD) + L(70, 0, 70, H, WHITE, 4, cap='butt') + L(370, 0, 370, H, WHITE, 4, cap='butt') + L(220, 0, 220, H, WHITE, 3, cap='butt', stroke_dasharray='16 12', opacity=0.0)
@@ -748,12 +759,12 @@ def ch20():
     g = R(0, 0, W, H, 14, fill=GRASS) + R(40, 0, 360, H, 0, fill=ROAD) + R(40, 0, 130, H, 0, fill='#a35a3a', opacity=.55)
     g += L(170, 0, 170, H, WHITE, 4, cap='butt') + L(285, 0, 285, H, WHITE, 3, cap='butt', stroke_dasharray='16 12')
     g += lane_sign(54, 14) + vmoped(105, 280, 0, 1.4) + vcar(230, 200, 0, CARB, 1.2).replace('', '') + vcar(340, 300, 0, CARB, 1.2)
-    g += okb(105, 360, 16).replace('', '') + okb(120, 220, 17) + callout(1, 24, 24)
+    g += okb(150, 280, 15) + callout(1, 24, 24)
     p1 = clipped(g, W, H)
     g = R(0, 0, W, H, 14, fill=GRASS) + R(40, 0, 360, H, 0, fill=ROAD) + R(40, 0, 130, H, 0, fill='#a35a3a', opacity=.55)
     g += L(170, 0, 170, H, WHITE, 3, cap='butt', stroke_dasharray='16 12') + L(285, 0, 285, H, WHITE, 3, cap='butt', stroke_dasharray='16 12')
     g += lane_sign(54, 14) + vmoped(105, 170, 0, 1.4) + arrow(105, 135, 105, 70, GRN, 5, 12) + vbus(105, 360, 0, 1.0) + vcar(230, 250, 0, CARB, 1.2)
-    g += pa('M150,220 C150,190 200,190 225,150', (230, 142), -60, GRN, 5).replace('', '') + callout(2, 24, 24) + okb(160, 120, 16)
+    g += pa('M150,220 C150,190 200,190 225,150', (230, 142), -60, GRN, 5).replace('', '') + callout(2, 24, 24) + okb(150, 170, 15)
     p2 = clipped(g, W, H)
     save('c20-lanes', '0 0 900 440', G(p1, 'translate(0,0)') + G(p2, 'translate(460,0)'))
 ch20()
