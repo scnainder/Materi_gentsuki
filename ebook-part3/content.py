@@ -50,7 +50,7 @@ dict(
  figs=[('c21-safety-zone', T('安全地帯に歩行者がいるときは徐行、いないときは徐行不要', 'Pedestrians on a safety zone: slow down; nobody there: no need', 'Ada pejalan kaki di 安全地帯: 徐行; kosong: tidak perlu')),
        ('c21-tram-stop', T('原則：停止中の路面電車に乗り降りする人がいるときは、後方で止まって待つ', 'Rule: stop behind a stopped tram while people are boarding or alighting', 'Aturan: berhenti di belakang trem saat ada orang naik/turun')),
        ('c21-tram-ok', T('例外：安全地帯がある、または安全地帯がなく乗降者もいなくて1.5m以上あけられるときは徐行で通行できる', 'Exceptions: with a safety zone, or with no zone, nobody boarding and a 1.5 m gap, you may pass slowly', 'Pengecualian: ada 安全地帯, atau tanpa 安全地帯 dan tak ada penumpang serta jarak ≥1,5 m, boleh lewat dengan 徐行')),
-       ('c21-parked-car', T('停止中の車のそば：ドアの急な開放や人の飛び出しに注意', 'Beside a stopped car: watch for a sudden door opening or someone darting out', 'Di samping mobil berhenti: waspada pintu mendadak terbuka atau orang menyeberang tiba-tiba'))],
+       ('c21-parked-car', T('停止中の車のそば：ドアの急な開放や人の飛び出しに注意', 'Beside a stopped car: watch for a sudden door opening or someone darting out', 'Di samping mobil berhenti: waspada pintu mendadak terbuka atau orang tiba-tiba keluar'))],
  notes=[
   (T('歩行者・路面電車のそばの整理', 'Summary: pedestrians and trams', 'Ringkasan: pejalan kaki dan trem'), [
     T('歩行者のそば：安全な間隔をあけるか徐行。', 'Beside pedestrians: safe gap or 徐行.', 'Dekat pejalan kaki: jarak aman atau 徐行.'),
@@ -132,7 +132,7 @@ dict(
     'Di dekat sekolah, TK, dan tempat penitipan anak, anak bisa tiba-tiba berlari keluar, jadi ekstra waspada.'),
   T('初心者マーク・高齢運転者マーク・身体障害者マーク・聴覚障害者マーク・仮免許練習標識をつけた車には、危険を避けるためやむを得ない場合を除き、幅寄せや無理な割り込みをしてはいけない（初心者マークをつけた準中型自動車は対象外）。',
     'Do not squeeze (幅寄せ) or cut in on a car showing a beginner, elderly-driver, physically-disabled, hearing-impaired or provisional-practice mark, except when unavoidable to avoid danger (a semi-medium car with a beginner mark is excluded).',
-    'Jangan 幅寄せ (menyempit-nyempitkan) atau menyalip memotong mobil bermarka pemula, pengemudi lansia, disabilitas fisik, tuli, atau latihan SIM sementara, kecuali terpaksa demi menghindari bahaya (準中型 dengan marka pemula dikecualikan).'),
+    'Jangan 幅寄せ (memepet) atau menyisip paksa ke depan mobil bermarka pemula, pengemudi lansia, disabilitas fisik, tuli, atau latihan SIM sementara, kecuali terpaksa demi menghindari bahaya (準中型 dengan marka pemula dikecualikan).'),
   T('他人に迷惑をかける騒音を出す急発進・急加速・からぶかしは禁止。',
     'Noisy rapid starts, rapid acceleration and revving the engine in neutral that bother others are prohibited.',
     'Start mendadak, akselerasi mendadak, dan menggeber mesin kosong yang berisik dan mengganggu orang dilarang.'),
@@ -147,7 +147,7 @@ dict(
  notes=[
   (T('保護が必要な場合', 'When protection is needed', 'Kapan perlu melindungi'), [
     T('歩行者の保護：一時停止か徐行。', 'Pedestrians who need help: 一時停止 or 徐行.', 'Pejalan kaki yang perlu dibantu: 一時停止 atau 徐行.'),
-    T('マークをつけた車：幅寄せ・割り込み禁止（やむを得ない場合を除く）。', 'Marked cars: no squeezing or cutting in (unless unavoidable).', 'Mobil bermarka: jangan 幅寄せ/menyalip memotong (kecuali terpaksa).'),
+    T('マークをつけた車：幅寄せ・割り込み禁止（やむを得ない場合を除く）。', 'Marked cars: no squeezing or cutting in (unless unavoidable).', 'Mobil bermarka: jangan 幅寄せ/menyisip paksa (kecuali terpaksa).'),
   ]),
  ],
  quiz_figs=['mk-shintai'],
@@ -216,7 +216,7 @@ dict(
  title=T('合図を行う時期と方法', 'When and how to signal', 'Kapan dan bagaimana memberi isyarat'),
  tag=T('進路変更と合図①', 'Lane change and signals (1)', 'Pindah jalur dan isyarat (1)'),
  points=[
-  T('進路変更のとき、後方の安全は、バックミラーに映らない部分があるので、直接目を向けて確かめる。',
+  T('進路変更のときは、バックミラーに映らない部分があるので、後方の安全を直接目で確かめる。',
     'When changing lanes, check behind by looking directly, since mirrors have blind areas.',
     'Saat pindah jalur, cek belakang dengan menoleh langsung karena ada area yang tidak terlihat di kaca spion.'),
   T('右左折や進路変更では、安全を確かめてから合図を出し、行為が終わるまで続け、終わったらすぐやめる。',
@@ -248,12 +248,12 @@ dict(
     'Jika sein sulit terlihat (mis. silau matahari senja), tambahkan isyarat tangan selain sein.'),
  ],
  figs=[('c25-hand-signals', T('手による合図：左折・右折・徐行／停止・後退', 'Hand signals: left, right, slow/stop, reverse', 'Isyarat tangan: kiri, kanan, pelan/berhenti, mundur')),
-       ('c25-timing', T('合図の時期：右左折は30m手前、進路変更は約3秒前', 'Signal timing: 30 m before a turn, about 3 s before a lane change', 'Waktu isyarat: 30 m sebelum belok, ±3 detik sebelum pindah jalur')),
+       ('c25-timing', T('合図の時期：右左折は30m手前、進路変更は約3秒前', 'Signal timing: 30 m before a turn, about 3 s before a lane change', 'Waktu isyarat: 30 m sebelum belok, sekitar 3 detik sebelum pindah jalur')),
        ('c25-roundabout', T('環状交差点：出る直前の出口の側方を通過したら合図', 'Roundabout: signal after passing the exit just before yours', 'Bundaran: beri isyarat setelah melewati pintu keluar sebelum pintu keluar Anda'))],
  notes=[
   (T('合図の時期のまとめ', 'Signal timing summary', 'Ringkasan waktu isyarat'), [
     T('右折・左折・転回：30m手前', 'Turns and U-turns: 30 m before', 'Belok & putar balik: 30 m sebelumnya'),
-    T('進路変更（左右とも）：約3秒前', 'Lane change (either side): about 3 s before', 'Pindah jalur (kiri/kanan): ±3 detik sebelumnya'),
+    T('進路変更（左右とも）：約3秒前', 'Lane change (either side): about 3 s before', 'Pindah jalur (kiri/kanan): sekitar 3 detik sebelumnya'),
     T('徐行・停止：しようとするとき', 'Slowing/stopping: when about to do it', 'Melambat/berhenti: saat akan melakukannya'),
   ]),
  ],
@@ -263,7 +263,7 @@ dict(
   (T('夕日の反射などで方向指示器が見えにくいときは、方向指示器の合図とあわせて手による合図も行う。', 'If indicators are hard to see, e.g. in sunset glare, also give a hand signal along with the indicator.', 'Jika sein sulit terlihat, mis. karena silau senja, beri juga isyarat tangan bersama sein.'), True,
    T('手による合図もあわせて行う。', 'Add the hand signal.', 'Tambahkan isyarat tangan.')),
   (T('進路変更をするときは、変更しようとする地点から30m手前で合図をしなければならない。', 'For a lane change you must signal 30 m before the point where you change.', 'Untuk pindah jalur, harus memberi isyarat 30 m sebelum titik pindah.'), False,
-   T('進路変更は約3秒前。30mは右左折の場合。', 'Lane change is about 3 s before; 30 m is for turns.', 'Pindah jalur ±3 detik sebelumnya; 30 m untuk belok.')),
+   T('進路変更は約3秒前。30mは右左折の場合。', 'Lane change is about 3 s before; 30 m is for turns.', 'Pindah jalur sekitar 3 detik sebelumnya; 30 m untuk belok.')),
   (T('腕を斜め下に伸ばす合図（図の後ろ姿）は、左折か左方へ進路を変えるときの合図である。', 'The arm stretched diagonally downward (rear view in the figure) is the signal for a left turn or moving left.', 'Lengan lurus miring ke bawah (tampak belakang di gambar) adalah isyarat belok kiri atau pindah ke kiri.'), False,
    T('それは徐行か停止をするという意味の合図。', 'It means slowing or stopping.', 'Itu isyarat melambat atau berhenti.')),
  ]),
@@ -293,7 +293,7 @@ dict(
     'Pada gambar: boleh pindah dari A (sisi garis putih) ke B (sisi garis kuning), tetapi tidak dari B ke A.'),
   T('「車両横断禁止」の標識があるところでは、道路の右側にある車庫などに入る右折は禁止、左側に入る左折はしてもよい。',
     'At a "no crossing by vehicles" sign, a right turn across the road into a roadside facility is prohibited; a left turn into one on the left side is allowed.',
-    'Di rambu "車両横断禁止", belok kanan memotong jalan ke garasi/fasilitas di sisi kanan dilarang; belok kiri ke sisi kiri boleh.'),
+    'Di rambu "車両横断禁止", belok kanan memotong jalan ke garasi/fasilitas di sisi kanan dilarang; belok kiri ke fasilitas di sisi kiri boleh.'),
   T('「転回禁止」の標識や標示（黄色）があるところでは、転回してはならない。',
     'Where there is a "no U-turn" sign or (yellow) marking, do not make a U-turn.',
     'Di tempat ada rambu atau marka (kuning) "転回禁止", jangan putar balik.'),
@@ -340,7 +340,7 @@ dict(
     'Di dalam 警笛区間, bunyikan klakson di persimpangan buta, tikungan buta, dan puncak tanjakan yang pandangannya terhalang.'),
   T('前の車を急かしたり、到着を知らせたりするために鳴らしてはいけない。',
     'Never use the horn to hurry the car ahead or to announce your arrival.',
-    'Jangan klakson untuk menyuruh mobil depan cepat jalan atau memberi tahu kedatangan.'),
+    'Jangan membunyikan klakson untuk menyuruh mobil depan cepat jalan atau memberi tahu kedatangan.'),
  ],
  figs=[('s-keiteki', T('標識「警笛鳴らせ」', 'Sign: sound horn', 'Rambu: 警笛鳴らせ')),
        ('s-keiteki-kukan', T('標識「警笛区間」（矢印の補助標識つき）', 'Sign: horn zone (with arrow plate)', 'Rambu: 警笛区間 (dengan papan panah)')),
@@ -360,7 +360,7 @@ dict(
    T('危険を防止するためやむを得ない場合に当たる。', 'This is unavoidable to prevent danger.', 'Ini termasuk terpaksa demi mencegah bahaya.')),
   (T('図1の標識（警笛区間）のあるところを通るときは、警音器を鳴らし続けなければならない。', 'In the zone of the sign in Fig. 1 (horn zone) you must keep sounding the horn.', 'Di zona rambu gambar 1 (警笛区間) wajib terus membunyikan klakson.'), False,
    T('区間内の見通しのきかない交差点・曲がり角・上り坂の頂上で鳴らす。', 'Sound it at blind intersections, bends and uphill tops within the zone.', 'Bunyikan di persimpangan, tikungan, dan puncak tanjakan buta dalam zona.')),
-  (T('警笛区間内で道路の曲がり角を通るときは、見通しのよい悪いに関係なく警音器を鳴らさなければならない。', 'In a horn zone you must sound the horn at a road bend regardless of visibility.', 'Di 警笛区間, wajib klakson di tikungan tanpa memandang bagus/buruknya pandangan.'), False,
+  (T('警笛区間内で道路の曲がり角を通るときは、見通しのよい悪いに関係なく警音器を鳴らさなければならない。', 'In a horn zone you must sound the horn at a road bend regardless of visibility.', 'Di 警笛区間, wajib membunyikan klakson di tikungan tanpa memandang bagus/buruknya pandangan.'), False,
    T('見通しの悪いときだけ鳴らす。', 'Only when visibility is poor.', 'Hanya saat pandangan buruk.')),
  ]),
 
@@ -400,7 +400,7 @@ dict(
   ]),
  ],
  quiz=[
-  (T('追い抜きとは、進路を変えて進行中の前の車の前方に出ることをいう。', 'Passing (追い抜き) means changing course to get in front of a moving vehicle ahead.', '追い抜き berarti pindah jalur untuk ke depan kendaraan yang melaju.'), False,
+  (T('追い抜きとは、進路を変えて進行中の前の車の前方に出ることをいう。', 'Passing (追い抜き) means changing course to get in front of a moving vehicle ahead.', '追い抜き berarti pindah jalur untuk berada di depan kendaraan yang melaju.'), False,
    T('それは追い越し。追い抜きは進路を変えない。', 'That is 追い越し; 追い抜き does not change course.', 'Itu 追い越し; 追い抜き tanpa pindah jalur.')),
   (T('原付を追い越そうとしている普通自動車を追い越すのは、二重追い越しにはならない。', 'Overtaking a car that is overtaking a moped is not double overtaking.', 'Menyalip mobil yang sedang menyalip 原付 bukan 二重追い越し.'), True,
    T('二重追い越しは前車が自動車を追い越そうとしている場合。', 'Double overtaking applies when the car ahead overtakes a motor vehicle.', '二重追い越し berlaku jika mobil depan menyalip 自動車.')),
@@ -500,7 +500,7 @@ dict(
    T('6m以上あるときは、はみ出して追い越してはいけない。', 'With 6 m or more, you must not cross to overtake.', 'Jika ≥6 m, tidak boleh keluar untuk menyalip.')),
   (T('追い越しを始めるときは、短い距離ですむよう、前の車にできるだけ接近してから進路を変える。', 'To keep it short, get as close as possible to the car ahead before changing course to overtake.', 'Agar singkat, dekati mobil depan sedekat mungkin sebelum pindah jalur untuk menyalip.'), False,
    T('接近しすぎると追突のおそれがあり危険。', 'Too close risks a rear-end crash.', 'Terlalu dekat berisiko menabrak dari belakang.')),
-  (T('追い越しをするときは、制限速度を多少超えてもやむを得ない。', 'When overtaking, slightly exceeding the speed limit is unavoidable.', 'Saat menyalip, melebihi batas kecepatan sedikit itu terpaksa dimaklumi.'), False,
+  (T('追い越しをするときは、制限速度を多少超えてもやむを得ない。', 'When overtaking, slightly exceeding the speed limit is unavoidable.', 'Saat menyalip, sedikit melampaui batas kecepatan masih bisa dimaklumi.'), False,
    T('追い越しでも制限速度を超えてはいけない。', 'You must not exceed the limit even when overtaking.', 'Saat menyalip pun tidak boleh melebihi batas kecepatan.')),
  ]),
 ]
