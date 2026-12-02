@@ -121,7 +121,7 @@ def ch21():
 
     # tram, no zone, nobody boarding: keep 1.5 m
     g = stbase() + rails(290, 0, H) + vtram(290, 110, 150)
-    g += pa('M150,170 L150,50', (150, 36), -90, GRN, 6) + vmoped(150, 190, 0, 1.3)
+    g += pa('M150,170 L150,50', (150, 36), -90, GRN, 6, '9 7') + vmoped(150, 190, 0, 1.3)
     g += L(168, 190, 168, 228, GRAYL, 2, stroke_dasharray='4 4') + L(271, 185, 271, 228, GRAYL, 2, stroke_dasharray='4 4')
     g += arrow(168, 222, 271, 222, DARK, 3, 10, both=True) + R(193, 228, 54, 24, 6, fill=WHITE, stroke=DARK, stroke_width=1.5) + T(220, 246, '1.5m', DARK, 18)
     g += okb(90, 120, 16)
@@ -147,8 +147,8 @@ def ch22():
     g += vmoped(155, 205, 0, 1.3) + arrow(155, 178, 155, 160, RED, 5, 10) + L(138, 158, 172, 158, RED, 6, cap='butt').replace('', '')
     save('c22-crosswalk', f'0 0 {W} {H}', clipped(g, W, H))
 
-    g = vroad(W, H, 90, 330, GRASS, 210, True) + L(90, 0, 90, H, WHITE, 3, cap='butt') + L(330, 0, 330, H, WHITE, 3, cap='butt')
-    g += zebra(90, 330, 40, 40) + L(210, 130, 330, 130, WHITE, 6, cap='butt') + L(90, 130, 210, 130, WHITE, 6, cap='butt')
+    g = vroad(W, H, 70, 392, GRASS, 330, True) + L(70, 0, 70, H, WHITE, 3, cap='butt') + L(392, 0, 392, H, WHITE, 3, cap='butt')
+    g += zebra(70, 392, 40, 40) + L(70, 130, 330, 130, WHITE, 6, cap='butt')
     g += vcar(150, 160, 0, CARB, 1.2) + pedt(215, 60, OR, .9) + arrow(235, 60, 290, 60, DARK, 3, 9)
     g += vmoped(270, 215, 0, 1.3) + pa('M270,180 L270,148', (270, 138), -90, RED, 5) + L(254, 136, 286, 136, RED, 6, cap='butt')
     g += xb(270, 100, 15) + L(215, 62, 215, 62, DARK, 1)
@@ -182,7 +182,7 @@ def ch23():
 
     # school bus
     W, H = 400, 260
-    g = vroad(W, H, 45, W, SIDE) + L(45, 0, 45, H, WHITE, 3, cap='butt') + L(210, 0, 210, 50, WHITE, 2, cap='butt', stroke_dasharray='14 10').replace('', '')
+    g = vroad(W, H, 45, W, SIDE) + L(45, 0, 45, H, WHITE, 3, cap='butt') + L(330, 0, 330, H, WHITE, 3, cap='butt', stroke_dasharray='16 12')
     g += vbus(110, 110, 0, 1.15, '#f59e0b') + R(88, 100, 6, 24, 1, fill=GRN)
     g += rays(92, 56, 3, YEL, 6, 2.5) + rays(128, 56, 3, YEL, 6, 2.5)
     g += pedt(66, 96, '#ef4444', .6) + pedt(70, 140, OR, .6) + pedt(176, 150, '#facc15', .6)
@@ -358,7 +358,7 @@ def horn_sign():
 
 def ch27():
     save('s-keiteki', '0 0 200 200', horn_sign())
-    plate = R(10, 154, 180, 92, 10, fill=WHITE, stroke=DARK, stroke_width=4) + T(100, 194, '区間', DARK, 32) + arrow(30, 226, 170, 226, DARK, 5, 14, both=True)
+    plate = R(10, 154, 180, 92, 10, fill=WHITE, stroke=DARK, stroke_width=4) + T(100, 194, '区間内', DARK, 30) + arrow(30, 226, 170, 226, DARK, 5, 14, both=True)
     save('s-keiteki-kukan', '0 0 200 256', G(horn_sign(), 'translate(28,0) scale(.72)') + plate)
     ps = []
     for k in ('blind', 'bend', 'top'):
@@ -453,14 +453,17 @@ def ch30():
         g = R(0, 0, Wp, Hp, 0, fill=GRASS) + R(25, 0, 160, Hp, 0, fill=ROAD) + L(25, 0, 25, Hp, WHITE, 3, cap='butt') + L(185, 0, 185, Hp, WHITE, 3, cap='butt')
         for lx, kind in lines:
             g += L(lx, 0, lx, Hp, YEL if kind == 'y' else WHITE, 4, cap='butt', **({'stroke_dasharray': '16 12'} if kind == 'd' else {}))
-        return g + T(65, 36, 'A', WHITE, 28) + T(145, 36, 'B', WHITE, 28)
+        return g + T(65, 252, 'A', WHITE, 26) + T(145, 30, 'B', WHITE, 26)
     def pair(top_ok):
         g = vcar(65, 215, 0, CARB, 1.1) + pa('M65,185 C65,150 145,150 145,112', (145, 100), -90, RED, 6) + xb(105, 150, 14)
         g += vcar(145, 110, 0, '#f59e0b', 1.0)
         return g
-    a_arrow = lambda: vcar(65, 220, 0, CARB, 1.1) + pa('M65,190 C65,165 145,175 145,148', (145, 136), -90, RED, 6) + xb(105, 172, 14) + vcar(145, 112, 0, '#f59e0b', 1.0)
-    g = lanes([(105, 'y')]) + a_arrow() + pa('M145,80 C145,56 65,62 65,36', (65, 24), -90, RED, 6) + xb(105, 62, 14) + callout(1, 22, 22)
-    g2 = lanes([(99, 'y'), (111, 'd')]) + a_arrow() + pa('M145,80 C145,56 65,62 65,36', (65, 24), -90, GRN, 6) + okring(105, 62, 16, 7) + callout(2, 22, 22)
+    # A: our side (left lane, going up)  B: oncoming (right lane, going down)
+    cars = lambda: vcar(65, 200, 0, CARB, 1.0) + vcar(145, 62, 180, '#f59e0b', 1.0)
+    a_path = lambda col: pa('M65,172 C65,145 145,152 145,128', (145, 116), -90, col, 6)
+    b_path = lambda col: pa('M145,90 C145,113 65,107 65,130', (65, 142), 90, col, 6)
+    g = lanes([(105, 'y')]) + cars() + a_path(RED) + b_path(RED) + xb(105, 149, 13) + xb(105, 110, 13) + callout(1, 22, 22)
+    g2 = lanes([(99, 'y'), (111, 'd')]) + cars() + a_path(RED) + b_path(GRN) + xb(105, 149, 13) + okring(105, 110, 14, 6) + callout(2, 22, 22)
     save('c30-centerline', '0 0 430 260', G(clipped(g, Wp, Hp)) + G(clipped(g2, Wp, Hp), 'translate(220,0)'))
 ch30()
 
