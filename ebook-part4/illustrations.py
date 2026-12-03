@@ -199,7 +199,7 @@ def ch32():
     ps.append(pt(obj, [(70 - 55, 70, '5m'), (100, 100 + 55, '5m')], 11))
     # 6 hydrant
     obj = R(20, 80, 16, 22, 4, fill=RED, stroke=DARK, stroke_width=1.5) + R(16, 76, 24, 7, 3, fill=RED, stroke=DARK, stroke_width=1.5) + R(36, 88, 8, 8, 2, fill=YEL)
-    ps.append(pt(obj, [(91 - 55, 91 + 55, '5m')], 11))
+    ps.append(pt(obj, [(91 - 55, 91, '5m'), (91, 91 + 55, '5m')], 11) + ext(40, 91, 120, 91))
     vb, body = grid(ps, 2, 200, 170)
     save('c32-places', vb, body)
 
@@ -261,11 +261,11 @@ def ch33():
     s = R(0, 0, 200, 170, 0, fill=SIDE) + R(60, 0, 140, 170, 0, fill=ROAD) + L(60, 0, 60, 170, WHITE, 3, cap='butt')
     s += stripes_c(60, 0, 36, 170, RED, .45) if False else stripes_c(60, 0, 28, 170, RED, .5)
     s += R(100, 56, 44, 66, 0, fill='#e5e7eb', stroke=YEL, stroke_width=4, stroke_dasharray='9 6') + L(100, 0, 100, 170, WHITE, 3, cap='butt', stroke_dasharray='14 10').replace('', '')
-    s += dimv(172, 56 - 56, 56, '10m', 13) + dimv(172, 122, 170, '10m', 13) + ext(144, 56, 186, 56) + ext(144, 122, 186, 122) + ban(28, 30, 12).replace('', '')
+    s += dimv(172, 56 - 56, 56, '10m', 13) + dimv(172, 122, 170, '10m', 13) + ext(144, 56, 186, 56) + ext(144, 122, 186, 122) + ban(30, 140, 12)
     ps.append(s)
     # 10 bus stop
-    s = pt('', [(85 - 70, 85 + 70, '10m')])
-    s += L(28, 120, 28, 50, '#64748b', 4) + C(28, 40, 20, fill=BLUE, stroke=WHITE, stroke_width=2.5) + G(R(-12, -9, 24, 15, 3, fill=WHITE) + R(-9, -6, 18, 6, 1, fill=BLUE) + C(-6, 8, 3, fill=WHITE) + C(6, 8, 3, fill=WHITE), 'translate(28,40)')
+    s = pt('', [(85 - 70, 85, '10m'), (85, 85 + 70, '10m')]) + ext(28, 85, 120, 85)
+    s += L(28, 85, 28, 50, '#64748b', 4) + C(28, 85, 4, fill='#64748b') + C(28, 58, 18, fill=BLUE, stroke=WHITE, stroke_width=2.5) + G(R(-12, -9, 24, 15, 3, fill=WHITE) + R(-9, -6, 18, 6, 1, fill=BLUE) + C(-6, 8, 3, fill=WHITE) + C(6, 8, 3, fill=WHITE), 'translate(28,58)')
     s += vbus(165, 85, 0, .8, '#f59e0b').replace('', '')
     ps.append(s)
     vb, body = grid(ps, 2, 200, 170)
@@ -281,7 +281,7 @@ def ch34():
     W, H = 400, 260
     g = R(0, 0, W, H, 0, fill=GRASS) + R(50, 0, 320, H, 0, fill=ROAD) + L(50, 0, 50, H, WHITE, 3, cap='butt') + L(370, 0, 370, H, WHITE, 3, cap='butt') + L(285, 0, 285, H, WHITE, 3, cap='butt', stroke_dasharray='16 12')
     g += vmoped(82, 150, 0, 1.7) + vcar(330, 80, 180, CARG, 1.3) + pa('M330,112 L330,170', (330, 184), 90, GRN, 5)
-    g += ext(100, 100, 100, 215) + ext(285, 100, 285, 215) + dimh(100, 285, 205, '3.5m', 18)
+    g += ext(100, 100, 100, 215) + ext(370, 100, 370, 215) + dimh(100, 370, 205, '3.5m', 18)
     save('c34-yoyu', f'0 0 {W} {H}', clipped(g, W, H))
     save('s-chusha-yoyu', '0 0 200 280', sdisc(0, 0, 1, 1) + R(14, 206, 172, 66, 8, fill=WHITE, stroke=DARK, stroke_width=4) + L(100, 196, 100, 206, '#64748b', 6) + T(100, 236, '駐車余地', DARK, 22) + T(100, 262, '6m', DARK, 24))
     save('s-chusha-ka', '0 0 200 200', R(8, 8, 184, 184, 18, fill=BLUE, stroke=WHITE, stroke_width=0) + R(14, 14, 172, 172, 14, fill='none', stroke=WHITE, stroke_width=3) + T(100, 150, 'P', WHITE, 140))
@@ -292,9 +292,9 @@ def ch34():
         return s
     ps.append(base(40) + L(40, 0, 40, 200, WHITE, 2, cap='butt').replace('', '') + L(130, 0, 130, 200, WHITE, 3, cap='butt', stroke_dasharray='16 12') + vmoped(54, 110, 0, 1.4) + arrow(70, 160, 46, 160, GRN, 4, 10) + okring(128, 40, 15, 6).replace('', ''))
     s = R(0, 0, 200, 200, 0, fill=GRASS) + R(40, 0, 22, 200, 0, fill='#6b7280') + R(62, 0, 138, 200, 0, fill=ROAD) + L(62, 0, 62, 200, WHITE, 4, cap='butt') + L(140, 0, 140, 200, WHITE, 3, cap='butt', stroke_dasharray='16 12')
-    ps.append(s + vmoped(76, 110, 0, 1.4) + dimh(40, 62, 40, '0.75m', 12) + okring(160, 60, 15, 6).replace('', ''))
+    ps.append(s + vmoped(76, 110, 0, 1.4) + dimh(40, 62, 185, '0.75m', 12) + okring(160, 60, 15, 6).replace('', ''))
     s = R(0, 0, 200, 200, 0, fill=GRASS) + R(14, 0, 80, 200, 0, fill='#6b7280') + R(94, 0, 106, 200, 0, fill=ROAD) + L(94, 0, 94, 200, WHITE, 4, cap='butt') + L(150, 0, 150, 200, WHITE, 3, cap='butt', stroke_dasharray='16 12')
-    ps.append(s + vmoped(76, 120, 0, 1.4) + dimh(14, 62, 50, '0.75m', 12) + L(14, 40, 14, 100, GRAYL, 1.5, stroke_dasharray='4 3') + L(62, 40, 62, 100, GRAYL, 1.5, stroke_dasharray='4 3'))
+    ps.append(s + vmoped(76, 120, 0, 1.4) + dimh(14, 62, 185, '0.75m', 12) + L(14, 110, 14, 192, GRAYL, 1.5, stroke_dasharray='4 3') + L(62, 140, 62, 192, GRAYL, 1.5, stroke_dasharray='4 3'))
     s = R(0, 0, 200, 200, 0, fill=GRASS) + R(0, 0, 44, 200, 0, fill='#b8bec8') + ''.join(L(0, yy, 44, yy, '#9aa1ad', 2) for yy in range(0, 200, 22)) + L(44, 0, 44, 200, '#e5e7eb', 5, cap='butt') + R(48, 0, 152, 200, 0, fill=ROAD) + L(140, 0, 140, 200, WHITE, 3, cap='butt', stroke_dasharray='16 12')
     ps.append(s + vmoped(62, 120, 0, 1.4) + pedt(22, 60, OR, .8) + okring(165, 50, 15, 6).replace('', ''))
     vb, body = grid(ps, 2, 200, 200)
@@ -320,12 +320,12 @@ def ch35():
     fw = 250; ox = fw - 240 * s; oy = gy - 188 * s
     g += G(moped() + rider('upright') + box(12, 36, 92, 46), f'translate({ox},{oy}) scale({s})')
     xe = ox + 52 * s; xb_ = ox + 12 * s
-    g += ext(xe, 120, xe, oy + 80 * s) + ext(xb_, 120, xb_, oy + 36 * s) + dimh(xb_, xe, 128, '0.3m', 12)
+    g += ext(xe, 104, xe, oy + 36 * s) + ext(xb_, 104, xb_, oy + 36 * s) + arrow(xb_, 108, xe, 108, DARK, 2, 5, both=True) + lbl((xb_ + xe) / 2, 96, '0.3m', 12)
     g += L(8, 30, 392, 30, RED, 2.5, stroke_dasharray='8 5') + dimv(30, 30, gy, '2m', 15)
     rx = 335
     g += R(rx - 7, 168, 14, 70, 6, fill=DARK) + R(rx - 22, 120, 44, 56, 12, fill=OR) + R(rx - 30, 108, 60, 8, 3, fill=GRAYL) + R(rx - 42, 66, 84, 42, 3, fill='#d6a35a', stroke='#92613a', stroke_width=2) + L(rx, 66, rx, 108, '#92613a', 2)
     g += ext(rx - 30, 44, rx - 30, 108) + ext(rx - 42, 44, rx - 42, 66) + ext(rx + 30, 44, rx + 30, 108) + ext(rx + 42, 44, rx + 42, 66)
-    g += lbl(rx, 56, '0.15m', 11)
+    g += arrow(rx - 42, 52, rx - 30, 52, DARK, 1.5, 4, both=True) + arrow(rx + 30, 52, rx + 42, 52, DARK, 1.5, 4, both=True) + lbl(rx - 76, 56, '0.15m', 11)
     g += lbl(ox + 58 * s, oy + 36 * s + 20, '30kg', 11)
     save('c35-moped-load', f'0 0 {W} {H}', g)
 
@@ -355,7 +355,8 @@ def ch35():
     g += dimh(8, 196, 236, '', 1).replace('', '') if False else ''
     g += ext(8, 130, 8, 112) + P('M8,252 L8,246 L196,246 L196,252', fill='none', stroke=DARK, stroke_width=2.5) + P('M-1,246 L-1,240', fill='none', stroke=DARK).replace('', '')
     g += lbl(102, 244, '×1.1', 13)
-    g += L(210, 40, 210, 222, RED, 0)
+    g += R(222, 150, 70, 48, 4, fill='#16a34a') + R(226, 194, 16, 28, 3, fill=DARK) + R(272, 194, 16, 28, 3, fill=DARK) + R(222, 112, 70, 38, 3, fill='#d6a35a', stroke='#92613a', stroke_width=2) + L(257, 112, 257, 150, '#92613a', 2)
+    g += ext(222, 92, 222, 150) + ext(292, 92, 292, 150) + arrow(222, 98, 292, 98, DARK, 2, 6, both=True)
     g += L(20, 40, 300, 40, RED, 2.5, stroke_dasharray='8 5') + dimv(330, 40, 222, '2m', 15) + ext(300, 222, 336, 222) + ext(300, 40, 336, 40)
     g += lbl(310, 100, '500kg', 15).replace('', '') if False else lbl(100, 80, '500kg', 15)
     save('c35-small-special', f'0 0 {W} {H}', g)
@@ -521,7 +522,7 @@ def ch40():
     s = R(0, 0, 200, 170, 0, fill=SKY) + P('M0,84 L200,144 L200,170 L0,170Z', fill='#a7d19a') + L(0, 84, 140, 126, ROAD, 9, cap='butt') + P('M136,118 Q168,106 200,122 L200,150 L156,140Z', fill='#a16207')
     s += G(G(moped() + rider('upright'), 'translate(-72,-56.4) scale(.3)'), f'translate(100,{84+100*.3-4}) rotate({a})')
     s += P('M104,86 C124,92 138,100 148,112', fill='none', stroke=GRN, stroke_width=4, stroke_dasharray='7 5') + arrowhead(154,116, 35, 11, GRN)
-    s += R(8, 8, 40, 40, 8, fill=WHITE, stroke=DARK, stroke_width=2) + L(16, 36, 38, 22, DARK, 5) + xb(28, 28, 11) + R(54, 8, 40, 40, 8, fill=WHITE, stroke=DARK, stroke_width=2) + cog(74, 28, 12) + arrow(106, 16, 106, 40, DARK, 3, 9)
+    s += R(38, 8, 40, 40, 8, fill=WHITE, stroke=DARK, stroke_width=2) + L(46, 36, 68, 22, DARK, 5) + xb(58, 28, 11) + R(84, 8, 40, 40, 8, fill=WHITE, stroke=DARK, stroke_width=2) + cog(104, 28, 12) + arrow(136, 16, 136, 40, DARK, 3, 9)
     ps.append(s)
     # 3 puncture
     s = R(0, 0, 200, 170, 0, fill=PANEL) + R(10, 150, 180, 6, 3, fill=SIDE) + G(moped() + rider('upright'), 'translate(20,36) scale(.5)')
@@ -544,10 +545,10 @@ def ch40():
     s += vmoped(104, 90, -24, 1.5) + arrow(130, 150, 170, 150, RED, 4, 11) + arrow(112, 40, 150, 40, GRN, 4, 11)
     ps.append(s)
     # 6 breakdown
-    s = R(0, 0, 200, 170, 0, fill=GRASS) + R(0, 0, 150, 170, 0, fill=ROAD) + R(150, 0, 14, 170, 0, fill=SIDE) + L(150, 0, 150, 170, WHITE, 3, cap='butt') + L(60, 0, 60, 170, WHITE, 3, cap='butt', stroke_dasharray='16 12')
-    s += vmoped(120, 110, 0, 1.2) + pa('M96,140 C98,126 112,124 120,126', (120, 126), 0, GRN, 0).replace('', '') + phone(176, 40, 1.4).replace('', '') + G(PG([(0, -14), (13, 10), (-13, 10)], fill=YEL, stroke=RED, stroke_width=3) + T(0, 8, '!', RED, 14), 'translate(120,54)')
-    s += pa('M60,150 C80,150 100,150 118,140', (118, 140), -20, GRN, 4)
-    s += R(164, 10, 36, 60, 8, fill=WHITE, stroke=DARK, stroke_width=2).replace('', '') + phone(182, 40, 1.4)
+    s = R(0, 0, 200, 170, 0, fill=GRASS) + R(50, 0, 150, 170, 0, fill=ROAD) + R(36, 0, 14, 170, 0, fill=SIDE) + L(50, 0, 50, 170, WHITE, 3, cap='butt') + L(140, 0, 140, 170, WHITE, 3, cap='butt', stroke_dasharray='16 12')
+    s += vmoped(80, 110, 0, 1.2) + G(PG([(0, -14), (13, 10), (-13, 10)], fill=YEL, stroke=RED, stroke_width=3) + T(0, 8, '!', RED, 14), 'translate(80,54)')
+    s += pa('M120,150 C110,150 96,150 82,140', (82, 140), 200, GRN, 4)
+    s += R(150, 10, 36, 60, 8, fill=WHITE, stroke=DARK, stroke_width=2) + phone(168, 40, 1.4)
     ps.append(s)
     vb, body = grid(ps, 2, 200, 170)
     save('c40-emergency', vb, body)
@@ -557,8 +558,8 @@ ch40()
 def ch41():
     ps = []
     # 1 move to safe place
-    s = R(0, 0, 200, 200, 0, fill=GRASS) + R(0, 0, 130, 200, 0, fill=ROAD) + R(130, 0, 18, 200, 0, fill=SIDE) + L(130, 0, 130, 200, WHITE, 3, cap='butt') + L(60, 0, 60, 200, WHITE, 3, cap='butt', stroke_dasharray='16 12')
-    s += ghost(vmoped(90, 120, 0, 1.3), .4) + vmoped(160, 150, 0, 1.3) + pa('M100,130 C120,136 140,142 148,148', (150, 149), 15, GRN, 4) + ''.join(cone(x, y, 1.1) for x, y in ((90, 60), (110, 60), (100, 40)))
+    s = R(0, 0, 200, 200, 0, fill=GRASS) + R(70, 0, 130, 200, 0, fill=ROAD) + R(52, 0, 18, 200, 0, fill=SIDE) + L(70, 0, 70, 200, WHITE, 3, cap='butt') + L(140, 0, 140, 200, WHITE, 3, cap='butt', stroke_dasharray='16 12')
+    s += ghost(vmoped(110, 120, 0, 1.3), .4) + vmoped(40, 150, 0, 1.3) + pa('M100,130 C80,136 60,142 52,148', (50, 149), 165, GRN, 4) + ''.join(cone(x, y, 1.1) for x, y in ((90, 60), (110, 60), (100, 40)))
     ps.append(s)
     # 2 ambulance, first aid
     s = R(0, 0, 200, 200, 0, fill=PANEL) + R(0, 150, 200, 50, 0, fill='#6b7280')
@@ -584,8 +585,8 @@ def ch41():
     s += P('M120,100 L130,86 L124,86 L134,70', fill='none', stroke=YEL, stroke_width=4).replace('', '')
     ps.append(s)
     # 2 off road
-    s = R(0, 0, 200, 170, 0, fill=GRASS) + R(0, 0, 110, 170, 0, fill=ROAD) + R(110, 0, 16, 170, 0, fill=SIDE) + L(110, 0, 110, 170, WHITE, 3, cap='butt') + L(50, 0, 50, 170, WHITE, 3, cap='butt', stroke_dasharray='16 12')
-    s += ghost(vmoped(80, 110, 0, 1.2), .4) + vmoped(152, 100, 0, 1.2) + pa('M92,108 L132,104', (140, 104), 0, GRN, 4)
+    s = R(0, 0, 200, 170, 0, fill=GRASS) + R(90, 0, 110, 170, 0, fill=ROAD) + R(74, 0, 16, 170, 0, fill=SIDE) + L(90, 0, 90, 170, WHITE, 3, cap='butt') + L(150, 0, 150, 170, WHITE, 3, cap='butt', stroke_dasharray='16 12')
+    s += ghost(vmoped(120, 110, 0, 1.2), .4) + vmoped(48, 120, 0, 1.2) + pa('M108,108 L68,104', (60, 104), 180, GRN, 4)
     ps.append(s)
     # 3 key in
     s = R(0, 0, 200, 170, 0, fill=PANEL) + G(moped() + '', 'translate(20,24) scale(.55)') + R(10, 150, 180, 6, 3, fill=SIDE) + C(86, 52, 20, fill='none', stroke=GRN, stroke_width=3) + keyic(160, 50, 1.3, 0)
@@ -617,8 +618,8 @@ def ch42():
     # moped rear panel
     g += R(30, 40, 200, 150, 18, fill=OR) + R(60, 60, 140, 12, 5, fill=DARK) + R(50, 150, 160, 12, 3, fill=DARK).replace('', '') + C(62, 80, 6, fill=YEL) + C(198, 80, 6, fill=YEL)
     g += R(60, 90, 140, 78, 6, fill=WHITE, stroke=DARK, stroke_width=3) + T(130, 118, 'さ', DARK, 20) + T(130, 154, '56-78', DARK, 32)
-    g += R(172, 94, 24, 24, 2, fill=GRN, stroke=WHITE, stroke_width=1.5) + T(184, 103, '28', WHITE, 8).replace('', '') + T(184, 113, '12', WHITE, 11)
-    g += C(332, 130, 80, fill=WHITE, stroke=DARK, stroke_width=4) + R(282, 80, 100, 100, 6, fill=GRN, stroke=WHITE, stroke_width=3) + T(332, 112, '28', WHITE, 24) + T(332, 168, '12', WHITE, 54)
+    g += R(172, 94, 24, 24, 2, fill=GRN, stroke=WHITE, stroke_width=1.5) + C(184, 100.5, 6, fill='none', stroke=WHITE, stroke_width=1) + T(184, 103, '28', WHITE, 7) + T(184, 113, '12', WHITE, 11)
+    g += C(332, 130, 80, fill=WHITE, stroke=DARK, stroke_width=4) + R(282, 80, 100, 100, 6, fill=GRN, stroke=WHITE, stroke_width=3) + C(332, 104, 18, fill='none', stroke=WHITE, stroke_width=3) + T(332, 112, '28', WHITE, 20) + T(332, 168, '12', WHITE, 54)
     g += L(196, 100, 262, 70, GRAYL, 2, stroke_dasharray='5 4') + L(196, 120, 262, 190, GRAYL, 2, stroke_dasharray='5 4').replace('', '')
     save('c42-sticker', f'0 0 {W} {H}', g)
 ch42()
@@ -684,13 +685,13 @@ def ch43():
     g += handlebar() + dots([(1, 100, 82), (2, 172, 150), (3, 230, 130)])
     save('c43-q1', f'0 0 {W} {H}', clipped(g, W, H))
 
-    # q2: oncoming car waiting to turn right, pedestrians on crosswalk to right
+    # q2: oncoming car waiting to turn right, pedestrians on crosswalk to the left
     g = pov('#dbeafe')
     g += bld(0, 40, 80, 66) + bld(310, 36, 90, 70, '#e5e7eb') + R(0, HY, 400, 12, 0, fill=ROAD)
     g += zebra_pov(126, right=True)
     g += car_front(254, HY + 52, 1.1, CARG, True)
-    g += ''.join(R(318, y, 82, 5, 0, fill=WHITE) for y in (HY + 14, HY + 24, HY + 34)) + ped_front(340, HY + 22, .9, '#a855f7') + ped_front(362, HY + 24, .75, '#ec4899')
-    g += handlebar() + dots([(1, 254, HY - 30), (2, 346, HY + 10)])
+    g += ''.join(R(0, y, 82, 5, 0, fill=WHITE) for y in (HY + 14, HY + 24, HY + 34)) + ped_front(40, HY + 22, .9, '#a855f7') + ped_front(62, HY + 24, .75, '#ec4899')
+    g += handlebar() + dots([(1, 254, HY - 30), (2, 46, HY + 10)])
     save('c43-q2', f'0 0 {W} {H}', clipped(g, W, H))
 
 def zebra_pov(y, right=False):

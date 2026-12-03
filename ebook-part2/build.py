@@ -20,7 +20,7 @@ CSS = """
 *{box-sizing:border-box}
 body{margin:0;font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans",system-ui,sans-serif;color:#18212f;font-size:10.5pt;line-height:1.7;background:#fff}
 .wrap{max-width:760px;margin:0 auto;padding:16px}
-.cover{min-height:180mm;display:flex;flex-direction:column;justify-content:center;padding:24px;border-radius:14px;background:linear-gradient(160deg,#fff7ed,#ffedd5);border:2px solid #f97316;page-break-after:always}
+.cover{min-height:165mm;display:flex;flex-direction:column;justify-content:center;padding:24px;border-radius:14px;background:linear-gradient(160deg,#fff7ed,#ffedd5);border:2px solid #f97316;page-break-after:always}
 .cover h1{font-size:24pt;line-height:1.3;margin:0 0 12px}.cover p{font-size:12pt;color:#7c2d12;margin:0}
 .toc{page-break-after:always}.toc ol{padding-left:1.4em}.toc li{margin:4px 0}
 .ch{page-break-before:always}
@@ -97,7 +97,7 @@ def special(kind, L):
 def build(L):
     o = [f'<!doctype html><html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(UI["book"][L])}</title><style>{CSS}</style></head><body><div class="wrap">']
     o.append(f'<section class="cover"><h1>{e(UI["book"][L])}</h1><p>{e(UI["sub"][L])}</p></section>')
-    o.append(f'<section class="toc"><h2>{e(UI["toc"][L])}</h2><ol>' + ''.join(f'<li>{e(c["title"][L])}</li>' for c in CHAPTERS) + '</ol></section>')
+    o.append(f'<section class="toc"><h2>{e(UI["toc"][L])}</h2><ol start="11">' + ''.join(f'<li>{e(c["title"][L])}</li>' for c in CHAPTERS) + '</ol></section>')
     for n, c in enumerate(CHAPTERS, 11):
         o.append(f'<section class="ch"><span class="tag">{e(c["tag"][L])}</span><h2><span class="n">{n}</span>{e(c["title"][L])}</h2>')
         o.append(f'<h3>{e(UI["points"][L])}</h3><ol class="pts">' + ''.join(f'<li>{e(p[L])}</li>' for p in c['points']) + '</ol>')

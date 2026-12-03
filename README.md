@@ -11,6 +11,8 @@ Basis materi resmi Gentsuki untuk ujian SIM 原付 (原動機付自転車) di Je
 | [ebook-part1/](ebook-part1/) | E-book Part 1 (bab 1–10, buku hlm. 12–31) dalam 3 bahasa: Jepang, Inggris, Indonesia + 51 ilustrasi SVG orisinal. Hasil: `ebook-part1/out/ebook-part1-{ja,en,id}.pdf` / `.html` | E-book jual, potongan konten IG/TikTok |
 | [ebook-part2/](ebook-part2/) | E-book Part 2 (bab 11–20, buku hlm. 32–51) 3 bahasa + 41 ilustrasi SVG baru. Hasil: `ebook-part2/out/` | E-book jual, konten |
 | [ebook-part3/](ebook-part3/) | E-book Part 3 (bab 21–30, buku hlm. 52–71) 3 bahasa + 37 ilustrasi SVG. Hasil: `ebook-part3/out/` | E-book jual, konten |
+| [ebook-part4/](ebook-part4/) | E-book Part 4 (bab 31–43, buku hlm. 72–98: papasan, parkir, muatan, 踏切, malam, cuaca, darurat, kecelakaan/gempa, asuransi, prediksi bahaya) 3 bahasa + 34 ilustrasi SVG. Hasil: `ebook-part4/out/` | E-book jual, konten |
+| [ebook-lengkap/](ebook-lengkap/) | **E-book lengkap 43 bab** (gabungan Part 1–4) per bahasa: `ebook-lengkap/out/ebook-lengkap-{ja,en,id}.pdf` (±215–250 hlm. A5). Build: jalankan `build.py` tiap part, lalu `python3 build_full.py && node render_pdf.js` | Produk utama untuk dijual |
 | [04-bank-soal.md](04-bank-soal.md) | 384 soal ○/× (8 tryout) beserta jawaban dan alasan | Kuis, tryout berbayar, latihan grup |
 
 ## Catatan
