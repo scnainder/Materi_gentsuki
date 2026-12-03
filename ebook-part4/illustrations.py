@@ -122,19 +122,14 @@ def ch31():
     def on(x, g_): return G(g_, f'translate({x},{200 - x * .35}) rotate({a})')
     mop = G(moped() + rider('upright'), 'translate(-120,-80) scale(.4)')
     g = R(0, 0, 200, 260, 0, fill=SKY) + hill()
-    g1 = R(0, 0, 220, 240, 0, fill=SKY) + P('M0,235 L0,150 L220,60 L220,235Z', fill='#a7d19a') + L(0, 150, 220, 60, ROAD, 10, cap='butt')
-    aa = math.degrees(math.atan2(-90, 220))
-    on2 = lambda x, y, gg: G(gg, f'translate({x},{y}) rotate({aa})')
-    g1 += on2(60, 143 - 0, G(moped() + rider('upright'), 'translate(-120,-80) scale(.4)')) if False else ''
-    g1 += G(moped() + rider('upright'), f'translate({50-100*.4*1.0},{150-90*.41-188*.4+40}) scale(.4)') if False else ''
-    # moped uphill (faces right) at x~70
-    mx = 70; my = 150 - mx * 90 / 220
-    g1 += G(G(moped() + rider('upright'), 'translate(-96,-76) scale(.4)'), f'translate({mx},{my - 4}) rotate({aa})')
-    cx_ = 168; cy_ = 150 - cx_ * 90 / 220
-    g1 += G(G(car_side(0, 0, 1.0, CARB).replace('', ''), 'translate(40,-46) scale(-.95,.95)'), f'translate({cx_},{cy_ + 2}) rotate({aa})')
-    g1 += pa(f'M{mx+10},{my-50} L{mx+50},{my-64}', (mx + 62, my - 68), aa, GRN, 5) + L(cx_ - 78, cy_ - 22, cx_ - 78, cy_ + 4, RED, 6)
-    g1 += okring(mx - 16, my - 70, 14, 6) + callout(1, 190, 25).replace('', '')
-    g1 = g1.replace(callout(1, 190, 25), '')
+    SW = 290
+    g1 = R(0, 0, SW, 240, 0, fill=SKY) + P(f'M0,235 L0,175 L{SW},65 L{SW},235Z', fill='#a7d19a') + L(0, 175, SW, 65, ROAD, 10, cap='butt')
+    aa = math.degrees(math.atan2(-110, SW)); sl = 110 / SW
+    mx = 118; my = 175 - mx * sl
+    g1 += G(G(moped() + rider('upright'), 'translate(-96,-76) scale(.4)'), f'translate({mx},{my-5}) rotate({aa})')
+    cx_ = 232; cy_ = 175 - cx_ * sl
+    g1 += G(G(car_side(0, 0, 1.0, CARB), 'translate(48,-46) scale(-.95,.95)'), f'translate({cx_},{cy_-5}) rotate({aa})')
+    g1 += G(arrow(0, 0, 44, 0, GRN, 5, 12), f'translate({mx+10},{my-62}) rotate({aa})') + G(R(0, -14, 6, 30, 0, fill=RED), f'translate({cx_-62},{cy_-8}) rotate({aa})') + okring(mx - 70, my - 54, 14, 6)
     # panel 2 top-down with bay
     g2 = R(0, 0, 220, 240, 0, fill=GRASS) + R(80, 0, 90, 240, 0, fill=ROAD) + R(40, 96, 40, 64, 0, fill=ROAD) + L(170, 0, 170, 240, WHITE, 3, cap='butt') + L(80, 0, 80, 96, WHITE, 3, cap='butt') + L(80, 160, 80, 240, WHITE, 3, cap='butt') + L(40, 96, 40, 160, WHITE, 3, cap='butt') + L(40, 96, 80, 96, WHITE, 3, cap='butt') + L(40, 160, 80, 160, WHITE, 3, cap='butt')
     g2 += L(125, 0, 125, 240, WHITE, 3, cap='butt', stroke_dasharray='16 12')
@@ -142,7 +137,7 @@ def ch31():
     g2 += G(R(0, 0, 28, 28, 4, fill=BLUE, stroke=WHITE, stroke_width=1.5) + T(14, 20, '待', WHITE, 17), 'translate(12,36)') + L(26, 64, 26, 86, '#64748b', 3)
     g2 += vmoped(100, 200, 0, 1.3) + pa('M100,168 C100,140 90,134 66,130', (56, 128), 190, GRN, 5) + vcar(150, 70, 180, CARG, 1.2) + pa('M150,100 L150,180', (150, 194), 90, GRN, 5) + okring(60, 160, 13, 5).replace('', '')
     for gg in (g1, g2): pass
-    save('c31-slope', '0 0 450 240', G(clipped(g1, 220, 240)) + G(clipped(g2 + callout(2, 20, 20), 220, 240), 'translate(230,0)') + callout(1, 20, 20))
+    save('c31-slope', '0 0 520 240', G(clipped(g1 + callout(1, 20, 20), SW, 240)) + G(clipped(g2 + callout(2, 20, 20), 220, 240), 'translate(300,0)'))
     # cliff
     g = R(0, 0, W, H, 0, fill=GRASS) + R(0, 0, 100, H, 0, fill=SKY) + P('M100,0 L88,40 L102,70 L84,110 L98,150 L86,200 L100,260 L130,260 L130,0Z', fill='#b5895a')
     g += R(130, 0, 200, H, 0, fill=ROAD) + L(130, 0, 130, H, WHITE, 3, cap='butt') + L(330, 0, 330, H, WHITE, 3, cap='butt')
@@ -160,7 +155,7 @@ def ch32():
     g = R(0, 0, W, H, 14, fill=PANEL)
     # left group: parking (red band)
     g += R(8, 8, 196, 254, 12, fill='#fee2e2') + R(216, 8, 196, 254, 12, fill='#dbeafe')
-    g += C(34, 32, 18, fill=BLUE) + T(34, 40, 'P', WHITE, 24) + C(242, 32, 18, fill=BLUE) + T(242, 41, '停', WHITE, 20).replace('', '')
+    g += C(34, 32, 18, fill=BLUE) + T(34, 40, 'P', WHITE, 24) + C(242, 32, 18, fill=BLUE) + R(233, 23, 6, 18, 2, fill=WHITE) + R(245, 23, 6, 18, 2, fill=WHITE)
     # parking cards (stack 3 mini rows)
     def mini(x, y, inner): return R(x, y, 184, 62, 8, fill=WHITE, stroke=GRAYL, stroke_width=1.5) + G(inner, f'translate({x},{y})')
     # 1 rider away
@@ -169,13 +164,13 @@ def ch32():
     p2 = mp(8, 10, .24, False) + C(62, 18, 6, fill='#94a3b8') + C(70, 10, 7, fill='#cbd5e1') + C(80, 4, 8, fill='#e2e8f0') + clock(138, 30, 16, '')
     # 3 long loading
     p3 = mp(6, 10, .24, False) + box(78, 22, 26, 22) + box(104, 28, 20, 16) + clock(152, 31, 16, '') + L(152, 31, 152, 19, DARK, 2.5) + R(120, 10, 0, 0)
-    g += mini(16, 52, p1) + mini(16, 122, p2) + mini(16, 192, p3)
+    g += mini(16, 54, p1) + mini(16, 120, p2) + mini(16, 186, p3)
     # stop: boarding, 5 min loading, rider ready
     q1 = car_s(10, 12, .5, CARB) + G(C(0, 0, 6, fill=SKIN) + L(0, 8, 0, 26, OR, 9) + L(0, 26, -3, 40, PANTS, 5) + L(0, 26, 3, 40, PANTS, 5), 'translate(100,12)') + arrow(112, 30, 80, 30, GRN, 3, 8)
     q2 = mp(8, 10, .24, False) + box(78, 22, 24, 20) + clock(136, 30, 15, '5') + C(0, 0, 0)
     q3 = mp(10, 6, .24, True) + rays(14, 46, 4, GRAYL, 5, 2)
-    g += mini(224, 52, q1) + mini(224, 122, q2) + mini(224, 192, q3)
-    g += callout(1, 20, 250).replace('', '') + callout(2, 228, 250).replace('', '')
+    g += mini(224, 54, q1) + mini(224, 120, q2) + mini(224, 186, q3)
+    g += callout(1, 106, 32) + callout(2, 314, 32)
     save('c32-park-stop', f'0 0 {W} {H}', g)
 
     # places
@@ -236,10 +231,8 @@ def ch33():
     ps.append(s)
     # 3 hill
     s = R(0, 0, 200, 170, 0, fill=SKY) + P('M0,170 L0,110 Q50,40 100,48 L200,130 L200,170Z', fill='#a7d19a') + P('M0,110 Q50,40 100,48 L200,130', fill='none', stroke=ROAD, stroke_width=9)
-    s += stripes_c(40, 20, 40, 18, RED).replace('', '') if False else ''
-    s += G(G(moped() + rider('upright'), 'translate(-96,-76) scale(.28)'), 'translate(52,66) rotate(-24)') + ban(38, 24) 
-    s += G(G(moped() + rider('upright'), 'translate(-96,-76) scale(.28)'), 'translate(150,100) rotate(26)') + ban(160, 40).replace('', '')
-    s += dimv(0, 0, 0, '', 1).replace('', '')
+    mo = lambda: G(moped() + rider('upright'), 'translate(-67,-52.6) scale(.28)')
+    s += G(mo(), 'translate(78,42) rotate(-12)') + G(mo(), 'translate(158,92) rotate(39)') + ban(112, 22) + ban(176, 58)
     ps.append(s)
     # 4 tunnel
     s = R(0, 0, 200, 170, 0, fill='#86b87a') + R(20, 0, 160, 62, 0, fill='#78716c') + P('M52,64 L52,40 Q100,-6 148,40 L148,64Z', fill='#111827') + R(52, 62, 96, 108, 0, fill=ROAD) + L(100, 62, 100, 170, WHITE, 3, cap='butt', stroke_dasharray='12 9') + L(52, 62, 52, 170, WHITE, 3, cap='butt') + L(148, 62, 148, 170, WHITE, 3, cap='butt')
@@ -247,7 +240,7 @@ def ch33():
     ps.append(s)
     # 5 intersection 5m
     s = R(0, 0, 200, 170, 0, fill=SIDE) + R(60, 0, 100, 170, 0, fill=ROAD) + R(0, 14, 200, 56, 0, fill=ROAD) + L(110, 70, 110, 170, WHITE, 3, cap='butt', stroke_dasharray='14 10') + L(60, 70, 60, 170, WHITE, 3, cap='butt') + L(160, 70, 160, 170, WHITE, 3, cap='butt')
-    s += stripes_c(60, 70, 36, 55, RED) + dimv(112, 70, 125, '5m', 13) + vmoped(82, 150, 0, 1.0).replace('', '') + R(0, 70, 60, 100, 0, fill=SIDE)
+    s += stripes_c(60, 70, 36, 55, RED) + dimv(112, 70, 125, '5m', 13)
     ps.append(s)
     # 6 corner
     s = R(0, 0, 200, 170, 0, fill=SIDE) + P('M200,60 L120,60 Q80,60 80,100 L80,170', fill='none', stroke=ROAD, stroke_width=70, stroke_linecap='butt') + P('M200,60 L120,60 Q80,60 80,100 L80,170', fill='none', stroke=WHITE, stroke_width=2.5, stroke_dasharray='12 9')
@@ -312,7 +305,7 @@ def ch34():
         s = R(0, 0, 200, 200, 0, fill=GRASS) + R(18, 0, 28, 200, 0, fill='#6b7280') + R(46, 0, 154, 200, 0, fill=ROAD) + R(0, 0, 18, 200, 0, fill=GRASS)
         s += L(18, 0, 18, 200, WHITE, 3.5, cap='butt', **({'stroke_dasharray': '24 16'} if kind == 'a' else {})) + L(46, 0, 46, 200, WHITE, 3.5, cap='butt')
         s += L(120, 0, 120, 200, WHITE, 3, cap='butt', stroke_dasharray='16 12')
-        s += vmoped(32, 150, 0, 1.2) + xb(32, 110, 12) + vmoped(76, 150, 0, 1.2) + okring(76, 110, 13, 6) + stripes_c(0, 0, 14, 200, RED, .5, 12)
+        s += vmoped(32, 150, 0, 1.2) + xb(32, 110, 12) + vmoped(76, 150, 0, 1.2) + okring(76, 110, 13, 6)
         return s
     ps += [dbl('a'), dbl('b')]
     vb, body = grid(ps, 2, 200, 200)
@@ -322,24 +315,18 @@ ch34()
 # ================================================================== CH 35
 def ch35():
     W, H = 400, 260
-    s = .5; gy = 232
-    g = R(0, 0, W, H, 14, fill=PANEL) + R(10, gy + 2, 380, 6, 3, fill=SIDE)
-    fw = 215  # front wheel x
-    ox = fw - 240 * s; oy = gy - 188 * s
-    mop = G(moped() + rider('upright') + box(12, 36, 92, 46) + L(106, 40, 112, 28, DARK, 0), f'translate({ox},{oy}) scale({s})')
-    g += mop
-    # carrier end x=?? local 52 ; box end local 12
+    s = .6; gy = 240
+    g = R(0, 0, W, H, 14, fill=PANEL) + R(10, gy + 1, 380, 6, 3, fill=SIDE)
+    fw = 250; ox = fw - 240 * s; oy = gy - 188 * s
+    g += G(moped() + rider('upright') + box(12, 36, 92, 46), f'translate({ox},{oy}) scale({s})')
     xe = ox + 52 * s; xb_ = ox + 12 * s
-    g += ext(xe, oy + 70, xe, gy - 8) + ext(xb_, oy + 70, xb_, gy - 8) + dimh(xb_, xe, 150, '0.3m', 13)
-    g += lbl(ox + 58 * s + 18, oy + 55 * s + 10, '30kg', 14)
-    g += L(8, 40, 220, 40, RED, 2.5, stroke_dasharray='8 5') + dimv(24, 40, gy, '2m', 15)
-    # rear view
-    rx = 300
-    g += R(rx - 9, 128, 18, 78, 8, fill=DARK) + R(rx - 22, 80, 44, 54, 12, fill=OR) + R(rx - 30, 66, 60, 12, 5, fill=DARK)
-    g += R(rx - 40, 30, 80, 38, 3, fill='#d6a35a', stroke='#92613a', stroke_width=2) + L(rx, 30, rx, 68, '#92613a', 2) + L(rx - 30, 78, rx + 30, 78, GRAYL, 5)
-    g += ext(rx - 30, 24, rx - 30, 90) + ext(rx - 40, 22, rx - 40, 40) + ext(rx + 30, 24, rx + 30, 90) + ext(rx + 40, 22, rx + 40, 40)
-    g += dimh(rx - 40, rx - 30, 22, '0.15m', 12).replace('', '') if False else ''
-    g += arrow(rx - 30, 18, rx - 40, 18, DARK, 2, 7) + arrow(rx + 30, 18, rx + 40, 18, DARK, 2, 7) + lbl(rx, 14, '0.15m', 12)
+    g += ext(xe, 120, xe, oy + 80 * s) + ext(xb_, 120, xb_, oy + 36 * s) + dimh(xb_, xe, 128, '0.3m', 12)
+    g += L(8, 30, 392, 30, RED, 2.5, stroke_dasharray='8 5') + dimv(30, 30, gy, '2m', 15)
+    rx = 335
+    g += R(rx - 7, 168, 14, 70, 6, fill=DARK) + R(rx - 22, 120, 44, 56, 12, fill=OR) + R(rx - 30, 108, 60, 8, 3, fill=GRAYL) + R(rx - 42, 66, 84, 42, 3, fill='#d6a35a', stroke='#92613a', stroke_width=2) + L(rx, 66, rx, 108, '#92613a', 2)
+    g += ext(rx - 30, 44, rx - 30, 108) + ext(rx - 42, 44, rx - 42, 66) + ext(rx + 30, 44, rx + 30, 108) + ext(rx + 42, 44, rx + 42, 66)
+    g += lbl(rx, 56, '0.15m', 11)
+    g += lbl(ox + 58 * s, oy + 36 * s + 20, '30kg', 11)
     save('c35-moped-load', f'0 0 {W} {H}', g)
 
     # tandem
@@ -366,8 +353,8 @@ def ch35():
     tr += R(150, 120, 6, 12, 1, fill=DARK) + C(196, 148, 5, fill=YEL)
     g += tr + box(8, 98, 62, 32).replace('', '')
     g += dimh(8, 196, 236, '', 1).replace('', '') if False else ''
-    g += ext(8, 130, 8, 112) + P('M8,246 L8,240 L196,240 L196,246', fill='none', stroke=DARK, stroke_width=2.5) + P('M-1,246 L-1,240', fill='none', stroke=DARK).replace('', '')
-    g += lbl(102, 232, '×1.1', 14).replace('', '')
+    g += ext(8, 130, 8, 112) + P('M8,252 L8,246 L196,246 L196,252', fill='none', stroke=DARK, stroke_width=2.5) + P('M-1,246 L-1,240', fill='none', stroke=DARK).replace('', '')
+    g += lbl(102, 244, '×1.1', 13)
     g += L(210, 40, 210, 222, RED, 0)
     g += L(20, 40, 300, 40, RED, 2.5, stroke_dasharray='8 5') + dimv(330, 40, 222, '2m', 15) + ext(300, 222, 336, 222) + ext(300, 40, 336, 40)
     g += lbl(310, 100, '500kg', 15).replace('', '') if False else lbl(100, 80, '500kg', 15)
@@ -531,11 +518,10 @@ def ch40():
     ps.append(s)
     # 2 brake fail downhill
     a = math.degrees(math.atan2(60, 200))
-    s = R(0, 0, 200, 170, 0, fill=SKY) + P('M0,60 L200,125 L200,170 L0,170Z', fill='#a7d19a') + L(0, 60, 150, 109, ROAD, 9, cap='butt') + P('M150,100 Q175,92 200,108 L200,140 L150,125Z', fill='#8b6b4a').replace('', '')
-    s += P('M146,106 Q172,86 200,100 L200,130Z', fill='#a16207') + G(G(moped() + rider('upright'), 'translate(-96,-80) scale(.3)'), f'translate(62,{60+62*.3-14}) rotate({a})')
-    s += G(R(-5, -3, 30, 6, 3, fill=DARK) + L(30, 0, 40, -8, DARK, 4) + L(14, -14, 38, 12, RED, 4) + L(38, -14, 14, 12, RED, 4), 'translate(12,86)') if False else ''
-    s += P('M80,60 C110,72 130,78 150,94', fill='none', stroke=GRN, stroke_width=4, stroke_dasharray='7 5') + arrowhead(158, 98, 30, 11, GRN)
-    s += R(10, 18, 40, 40, 8, fill=WHITE, stroke=DARK, stroke_width=2) + L(18, 44, 40, 30, DARK, 5) + xb(30, 38, 12) + R(60, 18, 40, 40, 8, fill=WHITE, stroke=DARK, stroke_width=2) + cog(80, 38, 12) + arrow(80, 56, 80, 46, DARK, 2, 6).replace('', '') + arrow(112, 32, 112, 52, DARK, 3, 9)
+    s = R(0, 0, 200, 170, 0, fill=SKY) + P('M0,84 L200,144 L200,170 L0,170Z', fill='#a7d19a') + L(0, 84, 140, 126, ROAD, 9, cap='butt') + P('M136,118 Q168,106 200,122 L200,150 L156,140Z', fill='#a16207')
+    s += G(G(moped() + rider('upright'), 'translate(-72,-56.4) scale(.3)'), f'translate(100,{84+100*.3-4}) rotate({a})')
+    s += P('M104,86 C124,92 138,100 148,112', fill='none', stroke=GRN, stroke_width=4, stroke_dasharray='7 5') + arrowhead(154,116, 35, 11, GRN)
+    s += R(8, 8, 40, 40, 8, fill=WHITE, stroke=DARK, stroke_width=2) + L(16, 36, 38, 22, DARK, 5) + xb(28, 28, 11) + R(54, 8, 40, 40, 8, fill=WHITE, stroke=DARK, stroke_width=2) + cog(74, 28, 12) + arrow(106, 16, 106, 40, DARK, 3, 9)
     ps.append(s)
     # 3 puncture
     s = R(0, 0, 200, 170, 0, fill=PANEL) + R(10, 150, 180, 6, 3, fill=SIDE) + G(moped() + rider('upright'), 'translate(20,36) scale(.5)')
@@ -552,14 +538,10 @@ def ch40():
     s += vcar(80, 36, 180, CARG, 1.1) + vmoped(80, 150, 0, 1.2) + pa('M76,120 C70,100 38,100 26,76', (22, 66), -110, GRN, 5)
     s += G(PG([(0, -14), (13, 10), (-13, 10)], fill=YEL, stroke=RED, stroke_width=3) + T(0, 8, '!', RED, 14), 'translate(140,100)')
     ps.append(s)
-    # 5 skid
+    # 5 skid: rear swings right, steer right
     s = R(0, 0, 200, 170, 0, fill=ROAD) + L(100, 0, 100, 170, WHITE, 3, cap='butt', stroke_dasharray='16 12')
-    s += P('M80,170 C80,140 84,120 90,100', fill='none', stroke='#1f2937', stroke_width=5, opacity=.7) + P('M96,170 C96,140 104,126 112,106', fill='none', stroke='#1f2937', stroke_width=5, opacity=.7)
-    s += vmoped(100, 92, 24, 1.5)
-    s += pa('M82,150 C70,138 66,122 66,106', (66, 100), -95, RED, 4).replace('', '') + P('M64,150 L40,120', fill='none', stroke=RED, stroke_width=0)
-    s += pa('M130,130 C150,126 160,116 164,100', (164, 90), -80, RED, 4, '7 5').replace('', '')
-    # rear skids to the right (bottom swings right): rear arrow right, steer arrow right
-    s += arrow(110, 140, 150, 140, RED, 4, 11) + arrow(126, 64, 160, 56, GRN, 4, 11)
+    s += P('M96,170 C98,150 106,140 112,128', fill='none', stroke='#1f2937', stroke_width=5, opacity=.7) + P('M112,170 C112,152 120,142 124,130', fill='none', stroke='#1f2937', stroke_width=5, opacity=.7)
+    s += vmoped(104, 90, -24, 1.5) + arrow(130, 150, 170, 150, RED, 4, 11) + arrow(112, 40, 150, 40, GRN, 4, 11)
     ps.append(s)
     # 6 breakdown
     s = R(0, 0, 200, 170, 0, fill=GRASS) + R(0, 0, 150, 170, 0, fill=ROAD) + R(150, 0, 14, 170, 0, fill=SIDE) + L(150, 0, 150, 170, WHITE, 3, cap='butt') + L(60, 0, 60, 170, WHITE, 3, cap='butt', stroke_dasharray='16 12')
@@ -683,10 +665,10 @@ def ch43():
     g += R(0, HY, 400, 12, 0, fill=ROAD) + L(0, HY + 6, 400, HY + 6, WHITE, 1.5, cap='butt', stroke_dasharray='8 6')
     g += tsig(200, 36, .9) + G(C(0, 0, 4, fill=YEL), 'translate(0,0)').replace('', '')
     g += car_front(240, HY + 14, .9, CARG, True) + bus_front(236, HY + 8, .55).replace('', '')
-    g = g.replace(car_front(240, HY + 14, .9, CARG, True), bus_front(244, HY + 10, .55) + car_front(228, HY + 20, .62, CARG, True))
+    g = g.replace(car_front(240, HY + 14, .9, CARG, True), bus_front(262, HY + 22, .62) + car_front(236, HY + 42, .8, CARG, True))
     g += ped_front(60, HY + 30, .8, '#a855f7')
     g += handlebar()
-    g += dots([(1, 250, 30), (2, 280, HY + 14), (3, 296, HY - 40), (4, 96, HY + 6), (5, 100, 176)])
+    g += dots([(1, 252, 22), (2, 214, HY + 6), (3, 300, HY - 24), (4, 96, HY + 6), (5, 100, 176)])
     save('c43-checkpoints', f'0 0 {W} {H}', clipped(g, W, H))
 
     # q1 truck parked left before crosswalk
@@ -707,7 +689,7 @@ def ch43():
     g += bld(0, 40, 80, 66) + bld(310, 36, 90, 70, '#e5e7eb') + R(0, HY, 400, 12, 0, fill=ROAD)
     g += zebra_pov(126, right=True)
     g += car_front(254, HY + 52, 1.1, CARG, True)
-    g += ped_front(340, HY + 22, .9, '#a855f7') + ped_front(362, HY + 24, .75, '#ec4899')
+    g += ''.join(R(318, y, 82, 5, 0, fill=WHITE) for y in (HY + 14, HY + 24, HY + 34)) + ped_front(340, HY + 22, .9, '#a855f7') + ped_front(362, HY + 24, .75, '#ec4899')
     g += handlebar() + dots([(1, 254, HY - 30), (2, 346, HY + 10)])
     save('c43-q2', f'0 0 {W} {H}', clipped(g, W, H))
 
