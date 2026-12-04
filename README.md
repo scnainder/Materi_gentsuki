@@ -13,7 +13,19 @@ Basis materi resmi Gentsuki untuk ujian SIM 原付 (原動機付自転車) di Je
 | [ebook-part3/](ebook-part3/) | E-book Part 3 (bab 21–30, buku hlm. 52–71) 3 bahasa + 37 ilustrasi SVG. Hasil: `ebook-part3/out/` | E-book jual, konten |
 | [ebook-part4/](ebook-part4/) | E-book Part 4 (bab 31–43, buku hlm. 72–98: papasan, parkir, muatan, 踏切, malam, cuaca, darurat, kecelakaan/gempa, asuransi, prediksi bahaya) 3 bahasa + 34 ilustrasi SVG. Hasil: `ebook-part4/out/` | E-book jual, konten |
 | [ebook-lengkap/](ebook-lengkap/) | **E-book lengkap 43 bab** (gabungan Part 1–4) per bahasa: `ebook-lengkap/out/ebook-lengkap-{ja,en,id}.pdf` (±215–250 hlm. A5). Build: jalankan `build.py` tiap part, lalu `python3 build_full.py && node render_pdf.js` | Produk utama untuk dijual |
+| [rambu-resmi/](rambu-resmi/) | 39 rambu & stiker pengemudi dari **sumber resmi** (MLIT 道路標識一覧 vektor, e-Gov 道路交通法施行規則 別記様式). Dipakai otomatis oleh semua part & aplikasi | Gambar rambu akurat untuk ebook/konten |
 | [04-bank-soal.md](04-bank-soal.md) | 384 soal ○/× (8 tryout) beserta jawaban dan alasan | Kuis, tryout berbayar, latihan grup |
+
+## Status: SELESAI (Desember 2026)
+- Buku hlm. 12–98 (bab 1–43) sudah diolah semua, dalam 3 bahasa (ja/en/id), dengan ±170 ilustrasi orisinal dan rambu resmi.
+- Tiap bab dicek **Supervisor** ke foto buku, plus **Language checker**. Kunci ○/× semua bab cocok dengan buku.
+- Produk siap jual: `ebook-lengkap/out/ebook-lengkap-{ja,en,id}.pdf`. Per part ada di `ebook-partN/out/`.
+- Isi yang sama sudah masuk ke ebook di aplikasi (repo menkyo-app, bab A–D).
+
+## Build ulang semua
+```
+./build_all.sh
+```
 
 ## Catatan
 - Soal di 04 sudah diparafrasekan. Jangan menyebar scan atau terjemahan buku secara utuh, karena bukunya berhak cipta. Buat soal latihan sendiri dari aturan di 01–03.
@@ -27,4 +39,4 @@ python3 illustrations.py   # gambar SVG -> svg/
 python3 build.py           # HTML 3 bahasa -> out/
 node render_pdf.js         # PDF A5 -> out/ (butuh font fonts-noto-cjk)
 ```
-Teks ada di `content.py` (setiap teks = T(ja, en, id)). Teks ditulis ulang dengan kata-kata sendiri, bukan salinan buku. Foto sumber: `sumber/buku-hlm-12-31/` (untuk internal, jangan disebar).
+Teks ada di `content.py` (setiap teks = T(ja, en, id)). Teks ditulis ulang dengan kata-kata sendiri, bukan salinan buku. Foto sumber: `sumber/buku-hlm-*/` (untuk internal, jangan disebar).
