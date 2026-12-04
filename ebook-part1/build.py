@@ -8,7 +8,10 @@ CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪'
 
 
 def svg(sid):
-    p = os.path.join(HERE, 'svg', sid + '.svg')
+    # Rambu & marka pengemudi resmi (rambu-resmi/) diutamakan; fallback ke ilustrasi sendiri.
+    p = os.path.join(os.path.dirname(HERE), 'rambu-resmi', 'svg', sid + '.svg')
+    if not os.path.exists(p):
+        p = os.path.join(HERE, 'svg', sid + '.svg')
     if not os.path.exists(p):
         return f'<div class="missing">[{e(sid)}]</div>'
     s = open(p, encoding='utf-8').read()
