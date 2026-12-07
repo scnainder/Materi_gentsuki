@@ -15,6 +15,7 @@ Basis materi resmi Gentsuki untuk ujian SIM 原付 (原動機付自転車) di Je
 | [ebook-lengkap/](ebook-lengkap/) | **E-book lengkap 43 bab** (gabungan Part 1–4) per bahasa: `ebook-lengkap/out/ebook-lengkap-{ja,en,id}.pdf` (±215–250 hlm. A5). Build: jalankan `build.py` tiap part, lalu `python3 build_full.py && node render_pdf.js` | Arsip PDF lengkap (tidak dijual; ebook dibundel gratis di app member) |
 | [rambu-resmi/](rambu-resmi/) | 39 rambu & stiker pengemudi dari **sumber resmi** (MLIT 道路標識一覧 vektor, e-Gov 道路交通法施行規則 別記様式). Dipakai otomatis oleh semua part & aplikasi | Gambar rambu akurat untuk ebook/konten |
 | [04-bank-soal.md](04-bank-soal.md) | 384 soal ○/× (8 tryout) beserta jawaban dan alasan | Kuis, tryout berbayar, latihan grup |
+| [bank-soal-app/](bank-soal-app/) | Tryout app GS02 T6–T9 (184 soal + 8 ilustrasi), tiap butir dicek ke buku + Rules of the Road; kunci | [04-bank-soal.md](04-bank-soal.md) | 384 soal ○/× (8 tryout) beserta jawaban dan alasan | Kuis, tryout berbayar, latihan grup | sumber di `KUNCI-T6-T9.md` | Bank soal app my.menkyo.me |
 
 ## Status: SELESAI (Desember 2026)
 - Buku hlm. 12–98 (bab 1–43) sudah diolah semua, dalam 3 bahasa (ja/en/id), dengan ±170 ilustrasi orisinal dan rambu resmi.
